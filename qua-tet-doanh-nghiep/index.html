@@ -87,7 +87,10 @@ h2 + .lead{margin-top:14px}
 
 
 /* A' — Hero: lưới 5 ô cùng khuôn (CEO duyệt hướng A 26/11/2026) */
-.hero-gal{position:relative;order:-1}
+.hero-store{position:relative}
+.hero-store img{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;border-radius:var(--radius);border:1px solid rgba(193,163,116,.55);box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.gal-sec{background:var(--bg);padding:56px 0 8px}
+.gal-box{margin:26px auto 0;max-width:920px;text-align:left}
 .hero{padding-top:26px}
 .gal-grid{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);grid-template-areas:"b b b b" "t1 t2 t3 t4"}
 .tile{position:relative;display:block;padding:0;border:1px solid rgba(193,163,116,.55);border-radius:14px;overflow:hidden;background:#3a0f16;cursor:pointer;font:inherit;color:inherit;transition:border-color .25s,transform .25s}
@@ -105,17 +108,17 @@ h2 + .lead{margin-top:14px}
 .cap b{font-weight:600}
 .cap em{font-style:normal;color:#E3C97A}
 .tile:not(.big) .cap{display:none}
-.gal-hint{margin:12px 2px 0;font-size:.8rem;color:#AFC0B8;letter-spacing:.02em}
+.gal-hint{margin:12px 2px 0;font-size:.85rem;color:var(--muted);letter-spacing:.02em;text-align:center}
 @media (min-width:980px){
-  .hero-grid{grid-template-columns:.78fr 1.32fr;gap:40px}
-  .hero-gal{order:0}
+  .hero-grid{grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .hero-store{order:0}
+  .hero-store img{max-width:none}
   .hero{padding-top:56px}
   .gal-grid{grid-template-columns:2.05fr 1fr 1fr;grid-template-areas:"b t1 t2" "b t3 t4";gap:12px}
   .tile:nth-child(1){aspect-ratio:auto}
   .tile:not(.big) .cap{display:flex;top:auto;bottom:8px;left:8px;padding:4px 9px;font-size:.68rem;max-width:calc(100% - 16px)}
   .tile:not(.big) .cap i,.tile:not(.big) .cap em{display:none}
 }
-@media (min-width:1240px){.hero-gal{margin-right:calc((1160px - 100vw)/2 + 28px)}}
 @media (prefers-reduced-motion:reduce){.tile img,.tile{transition:none}}
 
 /* Đếm ngày */
@@ -353,6 +356,12 @@ footer a{color:#E3D3B2}
 
 /* ===== Bảng giá 6 bậc 5–500 hộp ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pt-tabs{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.pt-tabs-l{margin-top:24px;font-size:.9rem;font-weight:600;color:var(--brand);display:none}
+.pt-tab{min-height:46px;padding:4px 6px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-size:.92rem;font-weight:600;color:var(--brand);cursor:pointer}
+.pt-tab small{display:block;font-weight:500;font-size:.72rem;color:var(--muted)}
+.pt-tab[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.pt-tab[aria-pressed="true"] small{color:#F1DDB4}
 .pt-wrap{margin:30px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px -18px rgba(7,46,44,.35);text-align:left}
 .pt{width:100%;border-collapse:collapse;font-size:1rem}
 .pt thead th{background:var(--brand);color:#fff;padding:16px 14px;font-size:.92rem;font-weight:600;text-align:right;white-space:nowrap}
@@ -381,22 +390,26 @@ footer a{color:#E3D3B2}
   .pt .pt-name{min-width:200px;padding-left:14px}
 }
 @media (max-width:959px){
-  .pt-wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+  .pt-tabs{display:grid}
+  .pt-tabs-l{display:block}
+  .pt-wrap{margin-top:14px}
   .pt,.pt tbody{display:block}
   .pt thead{display:none}
-  .pt tbody tr:not(.pt-grp){display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
-  .pt tbody tr.pt-grp{display:block;margin:20px 0 10px}
-  .pt .pt-grp th{display:block;background:transparent;border:0;padding:0 4px;color:var(--brand);font-size:.82rem}
-  .pt tbody th.pt-name{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;border:0;background:var(--brand);color:#fff;padding:13px 16px;min-width:0}
-  .pt .pt-name small{color:#F1DDB4}
-  .pt-pick{color:#F1DDB4;text-decoration-color:#F1DDB4;margin-top:4px;min-height:24px}
-  .pt tbody td{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:11px 12px;font-size:1rem;border-top:1px solid var(--line);border-left:1px solid var(--line);white-space:normal}
-  .pt tbody td:nth-of-type(3n+1){border-left:0}
-  .pt tbody td::before{content:attr(data-label);font-size:.76rem;font-weight:500;color:var(--muted);white-space:nowrap}
-  .pt tbody td.best::before{color:var(--accent-ink);font-weight:600}
+  .pt tbody tr:not(.pt-grp){display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:12px 16px;border-top:1px solid var(--line)}
+  .pt tbody tr.pt-grp{display:block}
+  .pt .pt-grp th{display:block;padding:9px 16px}
+  .pt tbody th.pt-name{display:block;border:0;padding:0;min-width:0;background:transparent;font-size:.96rem;line-height:1.35}
+  .pt tbody td{display:none;border:0;padding:0;background:transparent;font-size:1.08rem;font-weight:700;text-align:right}
+  .pt[data-t="0"] tbody td:nth-of-type(1){display:block}
+  .pt[data-t="1"] tbody td:nth-of-type(2){display:block}
+  .pt[data-t="2"] tbody td:nth-of-type(3){display:block}
+  .pt[data-t="3"] tbody td:nth-of-type(4){display:block}
+  .pt[data-t="4"] tbody td:nth-of-type(5){display:block}
+  .pt[data-t="5"] tbody td:nth-of-type(6){display:block}
+  .pt td.best{background:transparent}
   .pt td i{display:inline}
-  .pt tbody tr:not(.pt-grp):hover td{background:transparent}
-  .pt tbody tr:not(.pt-grp):hover td.best{background:#F8F2E3}
+  .pt tbody tr:not(.pt-grp):hover td,.pt tbody tr:not(.pt-grp):hover th,.pt tbody tr:not(.pt-grp):hover td.best{background:transparent}
+  .pt-pick{min-height:28px;line-height:28px;margin-top:0}
   .pt-notes{flex-direction:column;align-items:center;gap:4px}
 }
 </style>
@@ -410,6 +423,7 @@ footer a{color:#E3D3B2}
     <a class="logo" href="#top">THE NEST HOUSE<small>YẾN SÀO NHA TRANG</small></a>
     <nav class="nav-links" aria-label="Điều hướng">
       <a href="#bo-qua">Bộ quà</a>
+      <a href="#bang-gia">Bảng giá</a>
       <a href="#dich-vu">Dịch vụ doanh nghiệp</a>
       <a href="#hoi-dap">Hỏi đáp</a>
     </nav>
@@ -443,7 +457,25 @@ footer a{color:#E3D3B2}
         <div><b>Hoá đơn</b>công ty, giao toàn quốc</div>
       </div>
     </div>
-    <div class="hero-gal">
+    <div class="hero-store">
+      <img src="/assets/qua-tet-dn-2027/hero/cua-hang-tops-market.webp" width="816" height="856" alt="Cửa hàng The Nest House tại Tops Market Âu Cơ: kệ trưng bày hộp quà yến sào và bàn quà Tết" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+</section>
+
+<div class="countdown" aria-live="polite">
+  <div class="wrap">
+    <span>Còn <strong id="days">—</strong> ngày đến Tết Đinh Mùi (06/02/2027)</span>
+    <span>Đơn in logo: báo trước <b>7 ngày</b> · Mùa quà biếu: đặt trước <b>khoảng 7 ngày</b></span>
+  </div>
+</div>
+
+<!-- TNH:GALLERY-SP — ảnh sản phẩm 7 cách tặng, đẩy xuống dưới hero (CEO 29/11/2026); hero giờ là ảnh cửa hàng -->
+<section class="gal-sec" id="anh-qua">
+  <div class="wrap center">
+    <span class="eyebrow">Bộ quà Tết doanh nghiệp</span>
+    <h2 class="rv">7 cách tặng, cùng một bộ nhận diện</h2>
+    <div class="gal-box">
     <div class="gal-grid" id="galGrid">
       <button type="button" class="tile big" data-k="a" data-who="Lãnh đạo, đối tác lớn" data-what="100G sợi dài" data-alt="Quà Tết doanh nghiệp: hộp quà 100G yến sợi dài The Nest House mở nắp, kèm túi xách, nền rèm đỏ" aria-label="Xem ảnh: Lãnh đạo, đối tác lớn · 100G sợi dài">
         <img src="/assets/qua-tet-dn-2027/hero/a-big.webp" width="900" height="1125" alt="Quà Tết doanh nghiệp: hộp quà 100G yến sợi dài The Nest House mở nắp, kèm túi xách, nền rèm đỏ" fetchpriority="high">
@@ -467,16 +499,9 @@ footer a{color:#E3D3B2}
       </button>
     </div>
     <p class="gal-hint">Chạm vào ảnh nhỏ để xem lớn · ảnh tự đổi, 7 cách tặng cùng một bộ nhận diện</p>
-  </div>
+    </div>
   </div>
 </section>
-
-<div class="countdown" aria-live="polite">
-  <div class="wrap">
-    <span>Còn <strong id="days">—</strong> ngày đến Tết Đinh Mùi (06/02/2027)</span>
-    <span>Đơn in logo: báo trước <b>7 ngày</b> · Mùa quà biếu: đặt trước <b>khoảng 7 ngày</b></span>
-  </div>
-</div>
 
 <!-- ========== I — INTEREST ========== -->
 <section>
@@ -630,8 +655,10 @@ footer a{color:#E3D3B2}
     <span class="eyebrow">Bảng giá theo số lượng</span>
     <h2 class="rv">Bảng giá quà Tết doanh nghiệp, từ 5 đến 500 hộp</h2>
     <p class="lead rv">Mua càng nhiều, đơn giá mỗi hộp càng giảm. Bậc giá tính theo tổng số hộp cùng mẫu trong đơn; giá đã gồm hộp túi quà tặng, dòng yến tổ kèm nguyên liệu chưng.</p>
+    <p class="pt-tabs-l" id="pt-tabs-l">Anh/chị cần khoảng bao nhiêu hộp?</p>
+    <div class="pt-tabs" role="group" aria-labelledby="pt-tabs-l"><button class="pt-tab" type="button" data-t="0" aria-pressed="true">5–10<small>hộp</small></button><button class="pt-tab" type="button" data-t="1" aria-pressed="false">11–30<small>hộp</small></button><button class="pt-tab" type="button" data-t="2" aria-pressed="false">31–99<small>hộp</small></button><button class="pt-tab" type="button" data-t="3" aria-pressed="false">100–199<small>hộp</small></button><button class="pt-tab" type="button" data-t="4" aria-pressed="false">200–299<small>hộp</small></button><button class="pt-tab" type="button" data-t="5" aria-pressed="false">300–500<small>hộp</small></button></div>
     <div class="pt-wrap rv">
-      <table class="pt">
+      <table class="pt" data-t="0">
         <caption class="sr">Đơn giá mỗi hộp quà Tết doanh nghiệp theo 6 bậc số lượng, đơn vị đồng</caption>
         <thead><tr><th scope="col">Sản phẩm <small>đơn giá / hộp (đ)</small></th><th scope="col">5–10 hộp</th><th scope="col">11–30 hộp</th><th scope="col">31–99 hộp</th><th scope="col">100–199 hộp</th><th scope="col">200–299 hộp</th><th scope="col" class="best">300–500 hộp</th></tr></thead>
         <tbody>
@@ -884,6 +911,16 @@ function loc(m) {
 }
 chips.forEach(c => c.addEventListener('click', () => loc(+c.dataset.loc)));
 document.querySelectorAll('[data-muc]').forEach(a => { if (a.classList.contains('btn')) a.addEventListener('click', () => loc(+a.dataset.muc)); });
+
+// Bảng giá trên điện thoại: chọn bậc số hộp, mỗi sản phẩm hiện 1 giá
+(function(){
+  const tb = document.querySelector('.pt'), tabs = document.querySelectorAll('.pt-tab'); if (!tb) return;
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tb.dataset.t = b.dataset.t;
+    tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    try { if (window.gtag) gtag('event', 'click_cta_nhe', { vitri: 'bang-gia-bac-' + b.dataset.t }); } catch (e) {}
+  }));
+})();
 
 // Báo giá tạm tính
 const fmt = n => n.toLocaleString('vi-VN') + 'đ';
