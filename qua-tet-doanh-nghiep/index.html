@@ -87,7 +87,10 @@ h2 + .lead{margin-top:14px}
 
 
 /* A' — Hero: lưới 5 ô cùng khuôn (CEO duyệt hướng A 26/11/2026) */
-.hero-gal{position:relative;order:-1}
+.hero-store{position:relative;order:-1}
+.hero-store img{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;border-radius:var(--radius);border:1px solid rgba(193,163,116,.55);box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.gal-sec{background:var(--bg);padding:56px 0 8px}
+.gal-box{margin:26px auto 0;max-width:920px;text-align:left}
 .hero{padding-top:26px}
 .gal-grid{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);grid-template-areas:"b b b b" "t1 t2 t3 t4"}
 .tile{position:relative;display:block;padding:0;border:1px solid rgba(193,163,116,.55);border-radius:14px;overflow:hidden;background:#3a0f16;cursor:pointer;font:inherit;color:inherit;transition:border-color .25s,transform .25s}
@@ -105,17 +108,17 @@ h2 + .lead{margin-top:14px}
 .cap b{font-weight:600}
 .cap em{font-style:normal;color:#E3C97A}
 .tile:not(.big) .cap{display:none}
-.gal-hint{margin:12px 2px 0;font-size:.8rem;color:#AFC0B8;letter-spacing:.02em}
+.gal-hint{margin:12px 2px 0;font-size:.85rem;color:var(--muted);letter-spacing:.02em;text-align:center}
 @media (min-width:980px){
-  .hero-grid{grid-template-columns:.78fr 1.32fr;gap:40px}
-  .hero-gal{order:0}
+  .hero-grid{grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .hero-store{order:0}
+  .hero-store img{max-width:none}
   .hero{padding-top:56px}
   .gal-grid{grid-template-columns:2.05fr 1fr 1fr;grid-template-areas:"b t1 t2" "b t3 t4";gap:12px}
   .tile:nth-child(1){aspect-ratio:auto}
   .tile:not(.big) .cap{display:flex;top:auto;bottom:8px;left:8px;padding:4px 9px;font-size:.68rem;max-width:calc(100% - 16px)}
   .tile:not(.big) .cap i,.tile:not(.big) .cap em{display:none}
 }
-@media (min-width:1240px){.hero-gal{margin-right:calc((1160px - 100vw)/2 + 28px)}}
 @media (prefers-reduced-motion:reduce){.tile img,.tile{transition:none}}
 
 /* Đếm ngày */
@@ -443,7 +446,25 @@ footer a{color:#E3D3B2}
         <div><b>Hoá đơn</b>công ty, giao toàn quốc</div>
       </div>
     </div>
-    <div class="hero-gal">
+    <div class="hero-store">
+      <img src="/assets/qua-tet-dn-2027/hero/cua-hang-tops-market.webp" width="816" height="856" alt="Cửa hàng The Nest House tại Tops Market Âu Cơ: kệ trưng bày hộp quà yến sào và bàn quà Tết" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+</section>
+
+<div class="countdown" aria-live="polite">
+  <div class="wrap">
+    <span>Còn <strong id="days">—</strong> ngày đến Tết Đinh Mùi (06/02/2027)</span>
+    <span>Đơn in logo: báo trước <b>7 ngày</b> · Mùa quà biếu: đặt trước <b>khoảng 7 ngày</b></span>
+  </div>
+</div>
+
+<!-- TNH:GALLERY-SP — ảnh sản phẩm 7 cách tặng, đẩy xuống dưới hero (CEO 29/11/2026); hero giờ là ảnh cửa hàng -->
+<section class="gal-sec" id="anh-qua">
+  <div class="wrap center">
+    <span class="eyebrow">Bộ quà Tết doanh nghiệp</span>
+    <h2 class="rv">7 cách tặng, cùng một bộ nhận diện</h2>
+    <div class="gal-box">
     <div class="gal-grid" id="galGrid">
       <button type="button" class="tile big" data-k="a" data-who="Lãnh đạo, đối tác lớn" data-what="100G sợi dài" data-alt="Quà Tết doanh nghiệp: hộp quà 100G yến sợi dài The Nest House mở nắp, kèm túi xách, nền rèm đỏ" aria-label="Xem ảnh: Lãnh đạo, đối tác lớn · 100G sợi dài">
         <img src="/assets/qua-tet-dn-2027/hero/a-big.webp" width="900" height="1125" alt="Quà Tết doanh nghiệp: hộp quà 100G yến sợi dài The Nest House mở nắp, kèm túi xách, nền rèm đỏ" fetchpriority="high">
@@ -467,16 +488,9 @@ footer a{color:#E3D3B2}
       </button>
     </div>
     <p class="gal-hint">Chạm vào ảnh nhỏ để xem lớn · ảnh tự đổi, 7 cách tặng cùng một bộ nhận diện</p>
-  </div>
+    </div>
   </div>
 </section>
-
-<div class="countdown" aria-live="polite">
-  <div class="wrap">
-    <span>Còn <strong id="days">—</strong> ngày đến Tết Đinh Mùi (06/02/2027)</span>
-    <span>Đơn in logo: báo trước <b>7 ngày</b> · Mùa quà biếu: đặt trước <b>khoảng 7 ngày</b></span>
-  </div>
-</div>
 
 <!-- ========== I — INTEREST ========== -->
 <section>
