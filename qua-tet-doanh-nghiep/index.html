@@ -7,9 +7,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quà Tết Doanh Nghiệp 2027 – Hộp Quà Yến Sào | The Nest House</title>
-<meta name="description" content="Quà Tết doanh nghiệp 2027: 9 set quà yến sào Nha Trang tặng khách hàng, đối tác, nhân viên. Giá giảm theo số hộp, in logo từ 30 hộp, xuất hoá đơn.">
+<meta name="description" content="Quà Tết doanh nghiệp 2027: 9 set quà yến sào Nha Trang tặng khách hàng, đối tác, nhân viên. Giá giảm theo số hộp, từ 5 đến 500 hộp, in logo từ 30 hộp, xuất hoá đơn.">
 <meta property="og:title" content="Quà Tết doanh nghiệp 2027 — hộp quà yến sào The Nest House">
-<meta property="og:description" content="9 hộp quà Tết yến sào chia theo ngân sách mỗi người nhận, 4 bậc giá theo số hộp, in logo từ 30 hộp.">
+<meta property="og:description" content="9 hộp quà Tết yến sào chia theo ngân sách mỗi người nhận, 6 bậc giá từ 5 đến 500 hộp, in logo từ 30 hộp.">
 <meta property="og:image" content="https://thenesthouse.com.vn/assets/qua-tet-dn-2027/tet2027-c2b3-100g-soi-dai-hop-tui-nen-sach.jpg">
 <meta property="og:url" content="https://thenesthouse.com.vn/qua-tet-doanh-nghiep/">
 <meta property="og:type" content="website">
@@ -350,6 +350,55 @@ footer a{color:#E3D3B2}
 @media (min-width:600px){.row2{grid-template-columns:1fr 1fr}}
 @media (min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}.hero-media img{aspect-ratio:4/5;max-height:640px}}
+
+/* ===== Bảng giá 6 bậc 5–500 hộp ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pt-wrap{margin:30px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px -18px rgba(7,46,44,.35);text-align:left}
+.pt{width:100%;border-collapse:collapse;font-size:1rem}
+.pt thead th{background:var(--brand);color:#fff;padding:16px 14px;font-size:.92rem;font-weight:600;text-align:right;white-space:nowrap}
+.pt thead th:first-child{text-align:left;padding-left:22px;font-size:.95rem}
+.pt thead th small{display:block;font-weight:400;font-size:.78rem;color:#C9D4CF;margin-top:2px}
+.pt thead th.best{background:var(--brand-deep);color:#F1DDB4}
+.pt tbody th,.pt tbody td{padding:15px 14px;border-top:1px solid var(--line)}
+.pt tbody td{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--brand-deep);white-space:nowrap}
+.pt td.best{background:#F8F2E3;font-weight:700}
+.pt tbody tr:not(.pt-grp):hover td,.pt tbody tr:not(.pt-grp):hover th{background:#FBF6EA}
+.pt tbody tr:not(.pt-grp):hover td.best{background:#F3EAD2}
+.pt .pt-grp th{background:var(--cream);color:var(--accent-ink);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:10px 22px;text-align:left;border-top:1px solid var(--line)}
+.pt .pt-name{text-align:left;padding-left:22px;font-weight:600;color:var(--ink);min-width:260px}
+.pt .pt-name small{display:block;font-weight:500;color:var(--accent-ink);font-size:.82rem;margin-top:2px}
+.pt-pick{display:inline-block;margin-top:2px;font-size:.82rem;font-weight:600;color:var(--brand);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.pt-pick:hover{color:var(--accent-ink)}
+.pt-name span{display:block}
+.pt td i{display:none;font-style:normal}
+.pt-notes{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:22px 0 26px;font-size:.94rem;color:var(--muted)}
+.pt-notes b{color:var(--brand)}
+.card .more{margin:-4px 0 12px;font-size:.88rem;color:var(--muted);text-align:center}
+.card .more b{color:var(--brand-deep)}
+.card .more a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1180px) and (min-width:960px){
+  .pt thead th,.pt tbody td{padding-left:8px;padding-right:8px;font-size:.88rem}
+  .pt .pt-name{min-width:200px;padding-left:14px}
+}
+@media (max-width:959px){
+  .pt-wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+  .pt,.pt tbody{display:block}
+  .pt thead{display:none}
+  .pt tbody tr:not(.pt-grp){display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+  .pt tbody tr.pt-grp{display:block;margin:20px 0 10px}
+  .pt .pt-grp th{display:block;background:transparent;border:0;padding:0 4px;color:var(--brand);font-size:.82rem}
+  .pt tbody th.pt-name{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;border:0;background:var(--brand);color:#fff;padding:13px 16px;min-width:0}
+  .pt .pt-name small{color:#F1DDB4}
+  .pt-pick{color:#F1DDB4;text-decoration-color:#F1DDB4;margin-top:4px;min-height:24px}
+  .pt tbody td{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:11px 12px;font-size:1rem;border-top:1px solid var(--line);border-left:1px solid var(--line);white-space:normal}
+  .pt tbody td:nth-of-type(3n+1){border-left:0}
+  .pt tbody td::before{content:attr(data-label);font-size:.76rem;font-weight:500;color:var(--muted);white-space:nowrap}
+  .pt tbody td.best::before{color:var(--accent-ink);font-weight:600}
+  .pt td i{display:inline}
+  .pt tbody tr:not(.pt-grp):hover td{background:transparent}
+  .pt tbody tr:not(.pt-grp):hover td.best{background:#F8F2E3}
+  .pt-notes{flex-direction:column;align-items:center;gap:4px}
+}
 </style>
 </head>
 <body>
@@ -389,7 +438,7 @@ footer a{color:#E3D3B2}
         <a class="link-soft" href="#quy-trinh">Xem quy trình làm yến</a>
       </div>
       <div class="trust">
-        <div><b>4 bậc</b>giá theo số hộp, từ 5 hộp</div>
+        <div><b>5–500 hộp</b>6 bậc giá giảm dần</div>
         <div><b>30 hộp</b>trở lên in logo công ty</div>
         <div><b>Hoá đơn</b>công ty, giao toàn quốc</div>
       </div>
@@ -457,7 +506,7 @@ footer a{color:#E3D3B2}
   </div>
 </section>
 
-<!-- TNH:BO-QUA — lưới thẻ quà kiểu Polène. Giá = 4 bậc trang doanhnghiep. (nguồn #2 mục 3) -->
+<!-- TNH:BO-QUA — lưới thẻ quà kiểu Polène. Hiển thị 3 bậc đầu; đủ 6 bậc ở #bang-gia. (nguồn #2 mục 3) -->
 <section id="bo-qua">
   <div class="wrap center">
     <span class="eyebrow">Bộ quà Tết doanh nghiệp</span>
@@ -477,6 +526,7 @@ footer a{color:#E3D3B2}
           <h3>Set Tâm Giao sợi dài</h3>
           <p class="spec">2 tổ yến sợi dài + hộp túi</p>
           <div class="tiers"><div><small>5–10 hộp</small>650.000đ</div><div><small>11–30 hộp</small>640.000đ</div><div><small>31–99 hộp</small>620.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>560.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="tamgiao-sd">Thêm vào báo giá</a>
         </div>
       </article>
@@ -487,6 +537,7 @@ footer a{color:#E3D3B2}
           <h3>Yến sợi dài 30G</h3>
           <p class="spec">3 tổ + hộp túi, kèm nguyên liệu chưng</p>
           <div class="tiers"><div><small>5–10 hộp</small>900.000đ</div><div><small>11–30 hộp</small>810.000đ</div><div><small>31–99 hộp</small>780.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>750.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="30g-sd">Thêm vào báo giá</a>
         </div>
       </article>
@@ -497,6 +548,7 @@ footer a{color:#E3D3B2}
           <h3>Set Yến chưng Hoàng Kim</h3>
           <p class="spec">15 hũ 100% sợi yến, chọn trong 4 vị</p>
           <div class="tiers"><div><small>5–10 hộp</small>810.000đ</div><div><small>11–30 hộp</small>795.000đ</div><div><small>31–99 hộp</small>780.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>735.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="hoang-kim">Thêm vào báo giá</a>
         </div>
       </article>
@@ -507,6 +559,7 @@ footer a{color:#E3D3B2}
           <h3>Yến sợi ngắn 50G</h3>
           <p class="spec">7 tổ + hộp túi, kèm nguyên liệu chưng</p>
           <div class="tiers"><div><small>5–10 hộp</small>1.150.000đ</div><div><small>11–30 hộp</small>1.125.000đ</div><div><small>31–99 hộp</small>1.100.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>1.100.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="50g-sn">Thêm vào báo giá</a>
         </div>
       </article>
@@ -517,6 +570,7 @@ footer a{color:#E3D3B2}
           <h3>Yến sợi dài 50G</h3>
           <p class="spec">5 tổ + hộp túi, kèm nguyên liệu chưng</p>
           <div class="tiers"><div><small>5–10 hộp</small>1.350.000đ</div><div><small>11–30 hộp</small>1.325.000đ</div><div><small>31–99 hộp</small>1.300.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>1.225.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="50g-sd">Thêm vào báo giá</a>
         </div>
       </article>
@@ -527,6 +581,7 @@ footer a{color:#E3D3B2}
           <h3>Yến rút lông xuất khẩu 50G</h3>
           <p class="spec">Hộp túi, kèm nguyên liệu chưng</p>
           <div class="tiers"><div><small>5–10 hộp</small>1.650.000đ</div><div><small>11–30 hộp</small>1.630.000đ</div><div><small>31–99 hộp</small>1.610.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>1.610.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="50g-rl">Thêm vào báo giá</a>
         </div>
       </article>
@@ -537,6 +592,7 @@ footer a{color:#E3D3B2}
           <h3>Yến sợi ngắn 100G</h3>
           <p class="spec">14 tổ + hộp túi, kèm nguyên liệu chưng</p>
           <div class="tiers"><div><small>5–10 hộp</small>2.150.000đ</div><div><small>11–30 hộp</small>2.100.000đ</div><div><small>31–99 hộp</small>2.050.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>2.050.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="100g-sn">Thêm vào báo giá</a>
         </div>
       </article>
@@ -547,6 +603,7 @@ footer a{color:#E3D3B2}
           <h3>Yến sợi dài 100G</h3>
           <p class="spec">10 tổ + hộp túi, kèm nguyên liệu chưng</p>
           <div class="tiers"><div><small>5–10 hộp</small>2.600.000đ</div><div><small>11–30 hộp</small>2.550.000đ</div><div><small>31–99 hộp</small>2.500.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>2.350.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="100g-sd">Thêm vào báo giá</a>
         </div>
       </article>
@@ -557,12 +614,56 @@ footer a{color:#E3D3B2}
           <h3>Yến rút lông xuất khẩu 100G</h3>
           <p class="spec">9 tổ nguyên + hộp túi, kèm nguyên liệu chưng</p>
           <div class="tiers"><div><small>5–10 hộp</small>3.200.000đ</div><div><small>11–30 hộp</small>3.150.000đ</div><div><small>31–99 hộp</small>3.100.000đ</div></div>
+          <p class="more">Từ 300 hộp: <b>3.100.000đ</b> · <a href="#bang-gia">xem đủ 6 bậc</a></p>
           <a class="btn" href="#bao-gia" data-sp="100g-rl">Thêm vào báo giá</a>
         </div>
       </article>
     </div>
     <div class="tier-note rv" data-for="3" hidden><b>Cách đọc hạng yến</b>Cùng khối lượng, yến càng ít tổ thì tổ càng lớn và già, càng nhiều sợi, càng cao cấp: rút lông 9 tổ nguyên, sợi dài 10 tổ, sợi ngắn 14 tổ.</div>
-    <p class="grid-note">Từ 100 hộp: báo giá riêng từng đơn · Xuất hoá đơn công ty: cộng 5% giá sản phẩm · Giá doanh nghiệp không kèm quà tặng theo mốc đơn như khách lẻ</p>
+    <p class="grid-note">Trên 500 hộp: báo giá riêng từng đơn · Xuất hoá đơn công ty: cộng 5% giá sản phẩm · Giá doanh nghiệp không kèm quà tặng theo mốc đơn như khách lẻ</p>
+  </div>
+</section>
+
+<!-- TNH:BANG-GIA-500 — bảng giá đủ 6 bậc 5–500 hộp (nguồn #2 mục 3, CEO duyệt bậc 300–500 ngày 08/11/2026). Sửa ở đây + mảng SP trong script. -->
+<section id="bang-gia" style="background:var(--cream)">
+  <div class="wrap center">
+    <span class="eyebrow">Bảng giá theo số lượng</span>
+    <h2 class="rv">Bảng giá quà Tết doanh nghiệp, từ 5 đến 500 hộp</h2>
+    <p class="lead rv">Mua càng nhiều, đơn giá mỗi hộp càng giảm. Bậc giá tính theo tổng số hộp cùng mẫu trong đơn; giá đã gồm hộp túi quà tặng, dòng yến tổ kèm nguyên liệu chưng.</p>
+    <div class="pt-wrap rv">
+      <table class="pt">
+        <caption class="sr">Đơn giá mỗi hộp quà Tết doanh nghiệp theo 6 bậc số lượng, đơn vị đồng</caption>
+        <thead><tr><th scope="col">Sản phẩm <small>đơn giá / hộp (đ)</small></th><th scope="col">5–10 hộp</th><th scope="col">11–30 hộp</th><th scope="col">31–99 hộp</th><th scope="col">100–199 hộp</th><th scope="col">200–299 hộp</th><th scope="col" class="best">300–500 hộp</th></tr></thead>
+        <tbody>
+<tr class="pt-grp"><th colspan="7" scope="colgroup">Set quà</th></tr>
+<tr><th scope="row" class="pt-name"><span>Set quà Tứ Quý + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="tuquy">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>399.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>394.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>384.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>374.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>364.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>354.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>Set Tâm Giao (2 tổ sợi ngắn) + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="tamgiao-sn">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>499.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>489.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>469.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>449.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>429.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>415.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>Set Tâm Giao (2 tổ sợi dài) + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="tamgiao-sd">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>650.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>640.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>620.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>600.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>580.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>560.000<i>đ</i></span></td></tr>
+<tr class="pt-grp"><th colspan="7" scope="colgroup">Hộp 1 tổ</th></tr>
+<tr><th scope="row" class="pt-name"><span>Hộp 1 tổ sợi ngắn 8g</span><a class="pt-pick" href="#bao-gia" data-sp="to-sn">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>200.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>195.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>185.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>175.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>165.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>165.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>Hộp 1 tổ sợi dài 10g</span><a class="pt-pick" href="#bao-gia" data-sp="to-sd">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>280.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>275.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>265.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>255.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>245.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>240.000<i>đ</i></span></td></tr>
+<tr class="pt-grp"><th colspan="7" scope="colgroup">Yến tinh chế sợi dài</th></tr>
+<tr><th scope="row" class="pt-name"><span>100G yến tinh chế sợi dài + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="100g-sd">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>2.600.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>2.550.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>2.500.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>2.450.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>2.400.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>2.350.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>50G yến tinh chế sợi dài + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="50g-sd">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>1.350.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>1.325.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>1.300.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>1.275.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>1.250.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>1.225.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>30G yến tinh chế sợi dài + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="30g-sd">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>900.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>810.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>780.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>753.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>750.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>750.000<i>đ</i></span></td></tr>
+<tr class="pt-grp"><th colspan="7" scope="colgroup">Yến tinh chế sợi ngắn</th></tr>
+<tr><th scope="row" class="pt-name"><span>100G yến tinh chế sợi ngắn + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="100g-sn">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>2.150.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>2.100.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>2.050.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>2.050.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>2.050.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>2.050.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>50G yến tinh chế sợi ngắn + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="50g-sn">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>1.150.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>1.125.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>1.100.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>1.100.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>1.100.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>1.100.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>30G yến tinh chế sợi ngắn + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="30g-sn">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>850.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>705.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>690.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>690.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>690.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>690.000<i>đ</i></span></td></tr>
+<tr class="pt-grp"><th colspan="7" scope="colgroup">Yến rút lông xuất khẩu</th></tr>
+<tr><th scope="row" class="pt-name"><span>100G yến rút lông xuất khẩu + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="100g-rl">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>3.200.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>3.150.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>3.100.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>3.100.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>3.100.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>3.100.000<i>đ</i></span></td></tr>
+<tr><th scope="row" class="pt-name"><span>50G yến rút lông xuất khẩu + hộp túi</span><a class="pt-pick" href="#bao-gia" data-sp="50g-rl">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>1.650.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>1.630.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>1.610.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>1.610.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>1.610.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>1.610.000<i>đ</i></span></td></tr>
+<tr class="pt-grp"><th colspan="7" scope="colgroup">Yến chưng sẵn</th></tr>
+<tr><th scope="row" class="pt-name"><span>Set Yến chưng Hoàng Kim (15 hũ)</span><small>Đặt trước theo lô, cọc 50%</small><a class="pt-pick" href="#bao-gia" data-sp="hoang-kim">Thêm vào báo giá</a></th><td data-label="5–10 hộp"><span>810.000<i>đ</i></span></td><td data-label="11–30 hộp"><span>795.000<i>đ</i></span></td><td data-label="31–99 hộp"><span>780.000<i>đ</i></span></td><td data-label="100–199 hộp"><span>765.000<i>đ</i></span></td><td data-label="200–299 hộp"><span>750.000<i>đ</i></span></td><td data-label="300–500 hộp" class="best"><span>735.000<i>đ</i></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="pt-notes">
+      <li><b>Trên 500 hộp:</b> báo giá riêng từng đơn.</li>
+      <li><b>Hoá đơn công ty:</b> cộng 5% giá sản phẩm.</li>
+      <li><b>In logo:</b> từ 30 hộp, báo trước 7 ngày.</li>
+    </ul>
+    <a class="btn btn-gold" href="#bao-gia">Nhận báo giá theo số lượng của anh/chị</a>
   </div>
 </section>
 
@@ -673,6 +774,11 @@ footer a{color:#E3D3B2}
             <option value="100g-sn">Yến sợi ngắn 100G</option>
             <option value="100g-sd">Yến sợi dài 100G</option>
             <option value="100g-rl">Yến rút lông xuất khẩu 100G</option>
+            <option value="tuquy">Set quà Tứ Quý</option>
+            <option value="tamgiao-sn">Set Tâm Giao sợi ngắn</option>
+            <option value="to-sn">Hộp 1 tổ sợi ngắn 8g</option>
+            <option value="to-sd">Hộp 1 tổ sợi dài 10g</option>
+            <option value="30g-sn">Yến sợi ngắn 30G</option>
             </select></div>
           <div><label for="f-qty">Số hộp dự kiến</label><input id="f-qty" name="qty" type="number" inputmode="numeric" min="1" step="1" value="30"></div>
         </div>
@@ -703,6 +809,7 @@ footer a{color:#E3D3B2}
       <details><summary>Giá trên đã gồm hộp quà chưa?</summary><p>Đã gồm hộp túi quà tặng; dòng yến tổ kèm nguyên liệu chưng. Giá doanh nghiệp đã thấp hơn giá lẻ nên không kèm quà tặng theo mốc đơn và không áp dụng chồng ưu đãi khác.</p></details>
       <details><summary>Xuất hoá đơn công ty thế nào?</summary><p>Cộng 5% giá sản phẩm, chuyển khoản vào tài khoản công ty (số tài khoản gửi kèm khi chốt đơn). Đơn chuyển khoản trên 5.000.000đ được xuất hoá đơn cùng ngày chuyển khoản.</p></details>
       <details><summary>In logo công ty lên hộp được không?</summary><p>Được, với đơn từ 30 hộp, báo trước 7 ngày. Chi phí in logo, viết thiệp tay và giao nhiều điểm được trao đổi riêng theo từng đơn.</p></details>
+      <details><summary>Đặt nhiều hộp thì giá giảm đến mức nào?</summary><p>Giá giảm theo 6 bậc: 5–10, 11–30, 31–99, 100–199, 200–299 và 300–500 hộp. Ví dụ Yến sợi dài 100G từ 2.600.000đ ở bậc 5–10 hộp xuống 2.350.000đ ở bậc 300–500 hộp. Trên 500 hộp báo giá riêng từng đơn.</p></details>
       <details><summary>Đặt cọc và thanh toán ra sao?</summary><p>Đơn từ 31 hộp đặt cọc 30–50% khi chốt, phần còn lại thanh toán khi nhận. Riêng Set Hoàng Kim chưng tươi theo lô: cọc 50%.</p></details>
       <details><summary>Làm sao biết hàng thật, đúng số tổ?</summary><p>Mỗi hộp ghi số tổ trên khối lượng và dán tem chống hàng giả — người nhận đếm được ngay khi mở. Đơn lớn có thể gửi mẫu kiểm nghiệm theo yêu cầu trước khi đặt, hoặc ghé phòng trưng bày A113, tầng 2 TTTM Tops Market, 685 Âu Cơ.</p></details>
       <details><summary>Nên chọn hộp quà hay giỏ quà Tết cho doanh nghiệp?</summary><p>The Nest House làm hộp quà kèm túi xách, không làm giỏ. Hộp đóng gói chống sốc từng hộp, gọn khi giao nhiều điểm, và người nhận thấy rõ trong hộp có bao nhiêu tổ, bao nhiêu gam.</p></details>
@@ -734,20 +841,27 @@ footer a{color:#E3D3B2}
 
 
 <script>
-// TNH:CAU-HINH — giá 4 bậc trang doanhnghiep. (nguồn #2 mục 3, báo giá 3 mức CEO chốt 22/10/2026). Sửa ở đây.
+// TNH:CAU-HINH — giá 6 bậc 5–500 hộp (nguồn #2 mục 3; bậc 100–500 CEO duyệt 08/11/2026). Sửa ở đây và bảng #bang-gia.
 const PHONE = '0969850153';
 const VAT = 0.05;                      // xuất hoá đơn công ty: cộng 5% giá sản phẩm
-const BAC = [5, 11, 31, 100];          // ngưỡng bậc: 5–10 · 11–30 · 31–99 · từ 100 báo giá riêng
+const BAC = [5, 11, 31, 100, 200, 300]; // ngưỡng bậc: 5–10 · 11–30 · 31–99 · 100–199 · 200–299 · 300–500
+const MAXN = 500;                       // trên 500 hộp báo giá riêng
+const NHAN = ['5–10', '11–30', '31–99', '100–199', '200–299', '300–500'];
 const SP = [
-  { id: "tamgiao-sd", ten: "Set Tâm Giao sợi dài", gia: [650000, 640000, 620000] },
-  { id: "30g-sd", ten: "Yến sợi dài 30G", gia: [900000, 810000, 780000] },
-  { id: "hoang-kim", ten: "Set Yến chưng Hoàng Kim", gia: [810000, 795000, 780000] },
-  { id: "50g-sn", ten: "Yến sợi ngắn 50G", gia: [1150000, 1125000, 1100000] },
-  { id: "50g-sd", ten: "Yến sợi dài 50G", gia: [1350000, 1325000, 1300000] },
-  { id: "50g-rl", ten: "Yến rút lông xuất khẩu 50G", gia: [1650000, 1630000, 1610000] },
-  { id: "100g-sn", ten: "Yến sợi ngắn 100G", gia: [2150000, 2100000, 2050000] },
-  { id: "100g-sd", ten: "Yến sợi dài 100G", gia: [2600000, 2550000, 2500000] },
-  { id: "100g-rl", ten: "Yến rút lông xuất khẩu 100G", gia: [3200000, 3150000, 3100000] }
+  { id: "tamgiao-sd", ten: "Set Tâm Giao sợi dài", gia: [650000, 640000, 620000, 600000, 580000, 560000] },
+  { id: "30g-sd", ten: "Yến sợi dài 30G", gia: [900000, 810000, 780000, 753000, 750000, 750000] },
+  { id: "hoang-kim", ten: "Set Yến chưng Hoàng Kim", gia: [810000, 795000, 780000, 765000, 750000, 735000] },
+  { id: "50g-sn", ten: "Yến sợi ngắn 50G", gia: [1150000, 1125000, 1100000, 1100000, 1100000, 1100000] },
+  { id: "50g-sd", ten: "Yến sợi dài 50G", gia: [1350000, 1325000, 1300000, 1275000, 1250000, 1225000] },
+  { id: "50g-rl", ten: "Yến rút lông xuất khẩu 50G", gia: [1650000, 1630000, 1610000, 1610000, 1610000, 1610000] },
+  { id: "100g-sn", ten: "Yến sợi ngắn 100G", gia: [2150000, 2100000, 2050000, 2050000, 2050000, 2050000] },
+  { id: "100g-sd", ten: "Yến sợi dài 100G", gia: [2600000, 2550000, 2500000, 2450000, 2400000, 2350000] },
+  { id: "100g-rl", ten: "Yến rút lông xuất khẩu 100G", gia: [3200000, 3150000, 3100000, 3100000, 3100000, 3100000] },
+  { id: "tuquy", ten: "Set quà Tứ Quý", gia: [399000, 394000, 384000, 374000, 364000, 354000] },
+  { id: "tamgiao-sn", ten: "Set Tâm Giao sợi ngắn", gia: [499000, 489000, 469000, 449000, 429000, 415000] },
+  { id: "to-sn", ten: "Hộp 1 tổ sợi ngắn 8g", gia: [200000, 195000, 185000, 175000, 165000, 165000] },
+  { id: "to-sd", ten: "Hộp 1 tổ sợi dài 10g", gia: [280000, 275000, 265000, 255000, 245000, 240000] },
+  { id: "30g-sn", ten: "Yến sợi ngắn 30G", gia: [850000, 705000, 690000, 690000, 690000, 690000] }
 ];
 const TET = Date.UTC(2027, 1, 6);      // Tết Đinh Mùi 06/02/2027
 const FORM_ENDPOINT = 'https://tnh-chatbot.telegram-duyet-worker.workers.dev/baogia'; // Worker tnh-chatbot POST /baogia: lưu Sheet «Báo giá DN» + báo Telegram (26/11/2026)
@@ -783,9 +897,9 @@ function tamTinh() {
   const duoi = ghi.length ? `<span>${ghi.join(' · ')}</span>` : '';
   if (!sp) { box.innerHTML = `<span>Chọn món quà để xem tạm tính theo bậc số hộp.</span>${duoi}`; return; }
   if (n < BAC[0]) { box.innerHTML = `<span>Đơn dưới 5 hộp áp giá lẻ đặt trực tiếp — nhân viên báo giá qua Zalo.</span>`; return; }
-  if (n >= BAC[3]) { box.innerHTML = `<span><b>${sp.ten}</b> · ${n} hộp</span><span>Từ 100 hộp: báo giá riêng cho đơn của anh/chị.</span>${duoi}`; return; }
-  const i = n >= BAC[2] ? 2 : n >= BAC[1] ? 1 : 0, don = sp.gia[i], tong = don * n, thue = vatCb.checked ? Math.round(tong * VAT) : 0;
-  const nhan = ['5–10', '11–30', '31–99'][i];
+  if (n > MAXN) { box.innerHTML = `<span><b>${sp.ten}</b> · ${n} hộp</span><span>Trên 500 hộp: báo giá riêng cho đơn của anh/chị.</span>${duoi}`; return; }
+  let i = 0; BAC.forEach((b, k) => { if (n >= b) i = k; }); const don = sp.gia[i], tong = don * n, thue = vatCb.checked ? Math.round(tong * VAT) : 0;
+  const nhan = NHAN[i];
   box.innerHTML = `<span><b>${sp.ten}</b> · bậc ${nhan} hộp · ${fmt(don)}/hộp</span>` +
     `<span class="tong">${fmt(tong + thue)}</span>` +
     `<span>${n} × ${fmt(don)}${thue ? ` + hoá đơn 5% ${fmt(thue)}` : ''} (tạm tính)</span>${duoi}`;
@@ -844,7 +958,7 @@ document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://thenesthouse.com.vn/"}, {"@type": "ListItem", "position": 2, "name": "Quà Tết doanh nghiệp 2027", "item": "https://thenesthouse.com.vn/qua-tet-doanh-nghiep/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Giá trên đã gồm hộp quà chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Đã gồm hộp túi quà tặng; dòng yến tổ kèm nguyên liệu chưng. Giá doanh nghiệp đã thấp hơn giá lẻ nên không kèm quà tặng theo mốc đơn và không áp dụng chồng ưu đãi khác."}}, {"@type": "Question", "name": "Xuất hoá đơn công ty thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Cộng 5% giá sản phẩm, chuyển khoản vào tài khoản công ty (số tài khoản gửi kèm khi chốt đơn). Đơn chuyển khoản trên 5.000.000đ được xuất hoá đơn cùng ngày chuyển khoản."}}, {"@type": "Question", "name": "In logo công ty lên hộp được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được, với đơn từ 30 hộp, báo trước 7 ngày. Chi phí in logo, viết thiệp tay và giao nhiều điểm được trao đổi riêng theo từng đơn."}}, {"@type": "Question", "name": "Đặt cọc và thanh toán ra sao?", "acceptedAnswer": {"@type": "Answer", "text": "Đơn từ 31 hộp đặt cọc 30–50% khi chốt, phần còn lại thanh toán khi nhận. Riêng Set Hoàng Kim chưng tươi theo lô: cọc 50%."}}, {"@type": "Question", "name": "Làm sao biết hàng thật, đúng số tổ?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi hộp ghi số tổ trên khối lượng và dán tem chống hàng giả — người nhận đếm được ngay khi mở. Đơn lớn có thể gửi mẫu kiểm nghiệm theo yêu cầu trước khi đặt, hoặc ghé phòng trưng bày A113, tầng 2 TTTM Tops Market, 685 Âu Cơ."}}, {"@type": "Question", "name": "Nên chọn hộp quà hay giỏ quà Tết cho doanh nghiệp?", "acceptedAnswer": {"@type": "Answer", "text": "The Nest House làm hộp quà kèm túi xách, không làm giỏ. Hộp đóng gói chống sốc từng hộp, gọn khi giao nhiều điểm, và người nhận thấy rõ trong hộp có bao nhiêu tổ, bao nhiêu gam."}}, {"@type": "Question", "name": "Người nhận dùng yến thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Người lớn dùng 3–5g yến khô mỗi lần, 3–4 lần mỗi tuần. Một tổ sợi dài khoảng 10g. Trẻ dưới 1 tuổi chưa dùng."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Giá trên đã gồm hộp quà chưa?", "acceptedAnswer": {"@type": "Answer", "text": "Đã gồm hộp túi quà tặng; dòng yến tổ kèm nguyên liệu chưng. Giá doanh nghiệp đã thấp hơn giá lẻ nên không kèm quà tặng theo mốc đơn và không áp dụng chồng ưu đãi khác."}}, {"@type": "Question", "name": "Xuất hoá đơn công ty thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Cộng 5% giá sản phẩm, chuyển khoản vào tài khoản công ty (số tài khoản gửi kèm khi chốt đơn). Đơn chuyển khoản trên 5.000.000đ được xuất hoá đơn cùng ngày chuyển khoản."}}, {"@type": "Question", "name": "In logo công ty lên hộp được không?", "acceptedAnswer": {"@type": "Answer", "text": "Được, với đơn từ 30 hộp, báo trước 7 ngày. Chi phí in logo, viết thiệp tay và giao nhiều điểm được trao đổi riêng theo từng đơn."}}, {"@type": "Question", "name": "Đặt nhiều hộp thì giá giảm đến mức nào?", "acceptedAnswer": {"@type": "Answer", "text": "Giá giảm theo 6 bậc: 5–10, 11–30, 31–99, 100–199, 200–299 và 300–500 hộp. Ví dụ Yến sợi dài 100G từ 2.600.000đ ở bậc 5–10 hộp xuống 2.350.000đ ở bậc 300–500 hộp. Trên 500 hộp báo giá riêng từng đơn."}}, {"@type": "Question", "name": "Đặt cọc và thanh toán ra sao?", "acceptedAnswer": {"@type": "Answer", "text": "Đơn từ 31 hộp đặt cọc 30–50% khi chốt, phần còn lại thanh toán khi nhận. Riêng Set Hoàng Kim chưng tươi theo lô: cọc 50%."}}, {"@type": "Question", "name": "Làm sao biết hàng thật, đúng số tổ?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi hộp ghi số tổ trên khối lượng và dán tem chống hàng giả — người nhận đếm được ngay khi mở. Đơn lớn có thể gửi mẫu kiểm nghiệm theo yêu cầu trước khi đặt, hoặc ghé phòng trưng bày A113, tầng 2 TTTM Tops Market, 685 Âu Cơ."}}, {"@type": "Question", "name": "Nên chọn hộp quà hay giỏ quà Tết cho doanh nghiệp?", "acceptedAnswer": {"@type": "Answer", "text": "The Nest House làm hộp quà kèm túi xách, không làm giỏ. Hộp đóng gói chống sốc từng hộp, gọn khi giao nhiều điểm, và người nhận thấy rõ trong hộp có bao nhiêu tổ, bao nhiêu gam."}}, {"@type": "Question", "name": "Người nhận dùng yến thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Người lớn dùng 3–5g yến khô mỗi lần, 3–4 lần mỗi tuần. Một tổ sợi dài khoảng 10g. Trẻ dưới 1 tuổi chưa dùng."}}]}</script>
 <script>/* do luot bam Zalo, goi dien, gian hang san -> su kien GA4 (dung lam chuyen doi Google Ads) */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'',ev='',ch='';
 if(h.indexOf('zalo.me')>-1){ev='click_zalo';}else if(h.indexOf('tel:')===0){ev='click_call';}else if(/shopee\.vn|lazada\.vn|tiktok\.com\/@/.test(h)){ev='click_marketplace';ch=/shopee/.test(h)?'shopee':(/lazada/.test(h)?'lazada':'tiktok');}
