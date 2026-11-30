@@ -369,8 +369,8 @@
             "<p>Nhân viên The Nest House sẽ gọi/nhắn Zalo số <b>" + esc(phone) + "</b> để xác nhận đơn trong giờ làm việc.</p>";
           if (method === "chuyen_khoan") {
             ok += "<div class='tnhk-paywait'>";
-            ok += j.qr ? "<p><b>Quét mã để chuyển khoản đúng số tiền</b></p><img src='" + esc(j.qr) + "' alt='Mã QR chuyển khoản đơn " + esc(j.code) + "'>" +
-              "<p style='text-align:left;display:inline-block'>Ngân hàng: " + esc(j.bank.bank) + "<br>Số tài khoản: <b>" + esc(j.bank.acc) + "</b><br>Chủ tài khoản: " + esc(j.bank.holder) + "<br>Số tiền: <b>" + money(j.bank.amount) + "</b><br>Nội dung: <b>" + esc(j.bank.content) + "</b></p>"
+            ok += j.qr ? "<p><b>Quét mã QR MoMo của Yến Sào The Nest House để chuyển khoản</b></p><img src='" + esc(j.qr) + "' alt='Mã QR MoMo Yến Sào The Nest House'>" +
+              "<p style='text-align:left;display:inline-block'>Số tiền: <b>" + money(j.bank.amount) + "</b><br>Nội dung: <b>" + esc(j.bank.content) + "</b><br><small>Mã QR chung của shop — anh/chị nhập đúng số tiền và nội dung trên khi chuyển.</small></p>"
               : "<p>Nhân viên sẽ gửi thông tin chuyển khoản khi xác nhận đơn ạ.</p>";
             if (j.token) ok += "<p class='tnhk-paystat'>⏳ Chuyển khoản xong, anh/chị cứ để trang này mở — khi The Nest House nhận được tiền, trang sẽ tự báo.</p>";
             ok += "</div>";
