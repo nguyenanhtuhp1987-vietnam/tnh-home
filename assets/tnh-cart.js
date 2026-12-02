@@ -60,6 +60,33 @@
   // Hết hàng (kho = 0) — không cho đặt; giỏ cũ tự bỏ món. Bán lại: xoá mã khỏi HET. CEO 15/10/2026: Set Tứ Quý.
   var HET = { tq: 1 };
 
+  // ---------- Ưu đãi trong ngày (CEO duyệt 02/12/2026) ----------
+  // Lịch /data/uu-dai-ngay.json (máy sinh từ bang-gia-2026.md). Mỗi ngày 1 dòng yến (100G + 50G) giảm ~2% + tặng thêm 2 hũ yến chưng 30%/50G, hết 23:59 giờ VN.
+  // Giờ lấy từ header Date của chính tệp lịch (giờ máy chủ). Worker tnh-chatbot (uu-dai.js) tính y hệt và là nơi quyết cuối.
+  // Giá to trong khung mua + khai báo sản phẩm + feed GIỮ GIÁ THƯỜNG; ưu đãi ở khối riêng + dòng giảm trong giỏ. Quà mốc + freeship theo giá thường.
+  var FS_URL = "/data/uu-dai-ngay.json", FS = null, FS_OFF = 0, FS_HU = 2, FS_PAINT = [];
+  var THU = ["Chủ nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy"];
+  function fsNow() { return Date.now() + FS_OFF; }
+  function vnNgay(ms) { return new Date(ms + 7 * 3600000).toISOString().slice(0, 10); }
+  function ddmm(d) { return d.slice(8, 10) + "/" + d.slice(5, 7); }
+  function fsDay(ngay) {
+    if (!FS || FS.bat !== true || ngay < FS.tu_ngay || ngay > FS.den_ngay) return null;
+    var d = FS.lich && FS.lich[ngay], dong = d && FS.dong && FS.dong[d];
+    if (!dong) return null;
+    return { ngay: ngay, ma_fs: "FS" + ngay.slice(8, 10) + ngay.slice(5, 7), dong: d, ten: dong.ten || d, ma: dong.ma, chu_nhat: new Date(ngay + "T00:00:00Z").getUTCDay() === 0 };
+  }
+  function fsToday() { return fsDay(vnNgay(fsNow())); }
+  // mã giỏ x có ưu đãi hôm nay? → dòng giá trong lịch (khớp nhóm + quy cách như máy chủ, và giá thường phải đúng giá catalog)
+  function fsMa(u, id) {
+    if (!u || !P[id]) return null;
+    for (var k in u.ma) { var m = u.ma[k]; if (m.nhom === P[id][2] && m.quy_cach === P[id][3] && m.gia_thuong === P[id][4] && m.gia_uu_dai < m.gia_thuong) return m; }
+    return null;
+  }
+  function fsHu(m, sl) { var g = m.gram || +((String(m.quy_cach).match(/(\d+)\s*g/i) || [])[1] || 0); return Math.floor(g / 50) * FS_HU * sl; }
+  function fsLeft() { var vn = fsNow() + 7 * 3600000, ms = 86400000 - (vn % 86400000), h = Math.floor(ms / 3600000), mi = Math.floor(ms % 3600000 / 60000);
+    return "Còn " + (h < 10 ? "0" : "") + h + " giờ " + (mi < 10 ? "0" : "") + mi + " phút · hết 23:59 hôm nay"; }
+  function fsIds(u) { return Object.keys(P).filter(function (id) { return !HET[id] && fsMa(u, id); }); }
+
   function money(n) { return Number(n).toLocaleString("vi-VN").replace(/,/g, ".") + "đ"; }
   function load() { try { var c = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(c) ? c.filter(function (x) { return P[x.id] && x.sl > 0; }) : []; } catch (e) { return []; } }
   function save(c) { c = c.filter(function (x) { return !HET[x.id]; }); try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} fab(); }
@@ -84,7 +111,8 @@
     if (f) f.sl = Math.min(50, f.sl + sl); else c.push({ id: id, sl: sl });
     save(c);
     var it = item(id); it.quantity = sl;
-    ga("add_to_cart", { currency: "VND", value: P[id][4] * sl, items: [it] });
+    var u = fsToday(), fm = fsMa(u, id);
+    ga("add_to_cart", fm ? { currency: "VND", value: fm.gia_uu_dai * sl, items: [it], coupon: u.ma_fs, fs: 1 } : { currency: "VND", value: P[id][4] * sl, items: [it] });
     px("AddToCart", [id], P[id][4] * sl, sl, P[id][1]);
   }
 
@@ -93,7 +121,10 @@
     var ship = sub >= FREESHIP || !sub ? 0 : SHIP;
     var gsub = c.reduce(function (a, x) { return a + (NOGIFT[x.id] ? 0 : P[x.id][4] * x.sl); }, 0), gift = null;
     for (var i = 0; i < GIFTS.length; i++) if (gsub >= GIFTS[i].from) { gift = { text: GIFTS[i].text, n: Math.floor(gsub / GIFTS[i].from) }; break; }
-    return { sub: sub, ship: ship, total: sub + ship, gift: gift };
+    // ưu đãi trong ngày: chỉ trừ tiền hàng; ship + quà mốc ở trên đã tính theo giá thường (khớp Worker)
+    var u = fsToday(), giam = 0, hu = 0;
+    c.forEach(function (x) { var m = fsMa(u, x.id); if (m) { giam += (m.gia_thuong - m.gia_uu_dai) * x.sl; hu += fsHu(m, x.sl); } });
+    return { sub: sub, ship: ship, total: sub - giam + ship, gift: gift, giam: giam, hu: hu, fs: giam ? u.ma_fs : null, ngay: giam ? u.ngay : null };
   }
 
   // ---------- CSS ----------
@@ -128,9 +159,69 @@
     ".tnhk-err{color:#a33;font-weight:600;margin-top:10px}.tnhk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}" +
     ".tnhk-ok{background:#FFFDF7;border:1.5px solid #C1A374;border-radius:16px;padding:20px;text-align:center}.tnhk-ok img{max-width:260px;width:100%;margin:12px auto;display:block}" +
     "@media(max-width:560px){.tnhk-btn{flex:1 1 100%}.tnhk-fab{left:12px;bottom:16px;padding:11px 15px}}";
+  css +=
+    ".tnhk-fsb{background:#FFFDF7;border:1.5px solid #C1A374;border-radius:14px;padding:14px 16px;margin:12px 0;color:#1d2a27;font:400 15px/1.5 'Be Vietnam Pro',system-ui,sans-serif}" +
+    ".tnhk-fsb .h{font-weight:800;color:#0E3B33;letter-spacing:.02em}.tnhk-fsb .p{font-size:1.05rem;margin-top:4px}.tnhk-fsb .p b{font-size:1.2rem;color:#0E3B33}" +
+    ".tnhk-fsb .q{margin-top:4px}.tnhk-fsb .t{margin-top:6px;font-weight:700;color:#7a4f00}.tnhk-fsb .dk{font-size:.82rem;color:#5b6b66;margin-top:6px}" +
+    ".tnhk-fsb .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tnhk-fsb .bt a,.tnhk-fsb .bt button{font:700 14px/1.2 'Be Vietnam Pro',system-ui,sans-serif;border-radius:999px;padding:10px 16px;cursor:pointer;text-decoration:none;border:1.5px solid #0E3B33}" +
+    ".tnhk-fsb .bt .a{background:#0E3B33;color:#F4ECD6}.tnhk-fsb .bt .z{background:#fff;color:#0E3B33}" +
+    ".tnhk-fsb details{margin-top:8px;font-size:.86rem}.tnhk-fsb summary{cursor:pointer;color:#0E3B33;font-weight:600}" +
+    ".tnhk-fsm{background:#FFFDF7;border:1px solid #C1A374;border-radius:999px;padding:8px 14px;margin:10px 0;font:600 14px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#0E3B33;display:block;text-decoration:none}" +
+    ".tnhk-fsl{font-size:.88rem;margin-top:10px;color:#33443f}.tnhk-fsl a{color:#0E3B33;font-weight:700}" +
+    ".tnhk-opt b.fs{position:absolute;top:-9px;left:-6px;background:#C1A374;color:#072E2C;font:800 11px/1 'Be Vietnam Pro',system-ui,sans-serif;padding:4px 6px;border-radius:999px}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   function toast(msg) { var t = el("div", "tnhk-toast", esc(msg)); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+
+  // ---------- Khối «Ưu đãi hôm nay» (dùng chung: trang SP · /yen-sao/ · trang chủ dạng mỏng) ----------
+  function fsGa(ev, u, id, viTri) { ga(ev, { fs_ma: u.ma_fs, item_id: id, vi_tri: viTri }); }
+  function fsSeen(node, u, id, viTri) {
+    if (node.__fsSeen || !("IntersectionObserver" in window)) return;
+    node.__fsSeen = 1;
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { fsGa("fs_view", u, id, viTri); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(node);
+  }
+  function fsLich() {
+    var out = [], t = fsNow();
+    for (var k = 0; k < 7; k++) { var d = vnNgay(t + k * 86400000), x = fsDay(d); if (x) out.push(THU[new Date(d + "T00:00:00Z").getUTCDay()] + " " + ddmm(d) + ": " + esc(x.ten)); }
+    return out.length > 1 ? "<details><summary>Lịch ưu đãi tuần này</summary>" + out.join("<br>") + "</details>" : "";
+  }
+  // mua(id) = chọn sẵn quy cách ở khung mua của chính trang; không có thì nút dẫn sang trang sản phẩm
+  function fsBlock(box, viTri, mua) {
+    var u = fsToday(), ids = fsIds(u);
+    if (!ids.length) { box.innerHTML = ""; box.hidden = true; return; }
+    ids.sort(function (a, b) { return P[b][4] - P[a][4]; }); // hộp 100G trước
+    var big = ids[0], m0 = fsMa(u, big);
+    box.hidden = false;
+    box.className = "tnhk-fsb";
+    box.innerHTML = "<div class='h'>⚡ ƯU ĐÃI HÔM NAY · " + THU[new Date(u.ngay + "T00:00:00Z").getUTCDay()] + " " + ddmm(u.ngay) + "</div>" +
+      "<div>" + esc(u.ten) + "</div><div class='p'>" + ids.map(function (id) { var m = fsMa(u, id);
+        return "<b>" + money(m.gia_uu_dai) + "</b> " + esc(SHORT[id] || id) + " <small>(giá thường " + money(m.gia_thuong) + ", giảm thêm " + money(m.gia_thuong - m.gia_uu_dai) + ")</small>"; }).join("<br>") + "</div>" +
+      "<div class='q'>+ Tặng thêm 2 hũ yến chưng 30% cho mỗi 50G (hộp 100G: " + fsHu(m0, 1) + " hũ)<br>Vẫn nhận đủ quà theo mốc đơn và freeship</div>" +
+      "<div class='t'>" + fsLeft() + "</div>" +
+      "<div class='bt'>" + (mua ? "<button type='button' class='a'>Mua với giá hôm nay</button>" : "<a class='a' href='" + P[big][0] + "?qc=" + big + "#dat-mua'>Mua với giá hôm nay</a>") +
+      "<a class='z' href='https://zalo.me/0969850153' target='_blank' rel='noopener'>Nhắn Zalo giữ ưu đãi · mã " + u.ma_fs + "</a></div>" +
+      "<div class='dk'>" + (u.chu_nhat ? "Hôm nay shop nghỉ, đơn vẫn giữ giá ưu đãi, nhân viên xác nhận vào thứ Hai. " : "") + esc(FS.dieu_kien || "") + "</div>" + fsLich();
+    var a = box.querySelector(".bt .a"), z = box.querySelector(".bt .z");
+    a.onclick = function () { fsGa("fs_click", u, big, viTri); if (mua) mua(big); };
+    z.onclick = function () { fsGa("fs_zalo", u, big, viTri); };
+    fsSeen(box, u, big, viTri);
+  }
+  // Chỗ đặt sẵn trên trang: <div data-tnh-uudai></div> (khối đầy đủ) · <div data-tnh-uudai="mong"></div> (1 dòng, trang chủ)
+  function fsSlot(el0) {
+    var viTri = el0.getAttribute("data-vi-tri") || (location.pathname === "/" ? "trang-chu" : location.pathname.replace(/^\/|\/$/g, "") || "khac");
+    if (el0.getAttribute("data-tnh-uudai") !== "mong") return fsBlock(el0, viTri, null);
+    var u = fsToday(), ids = fsIds(u);
+    if (!ids.length) { el0.innerHTML = ""; el0.hidden = true; return; }
+    ids.sort(function (a, b) { return P[b][4] - P[a][4]; });
+    var m = fsMa(u, ids[0]);
+    el0.hidden = false;
+    el0.innerHTML = "<a class='tnhk-fsm' href='" + P[ids[0]][0] + "?qc=" + ids[0] + "#dat-mua'>⚡ Hôm nay: " + esc(u.ten) + " hộp " + esc(SHORT[ids[0]]) + " giảm thêm " + money(m.gia_thuong - m.gia_uu_dai) +
+      " + tặng thêm " + fsHu(m, 1) + " hũ yến chưng, hết 23:59 →</a>";
+    var a = el0.querySelector("a");
+    a.onclick = function () { fsGa("fs_click", u, ids[0], viTri); };
+    fsSeen(a, u, ids[0], viTri);
+  }
 
   // ---------- Nút nổi ----------
   var fabEl;
@@ -193,7 +284,7 @@
     box.className = "tnhk-buy";
     box.innerHTML =
       "<div class='tnhk-rib'><span>🏷️ GIÁ TRỰC TIẾP" + (maxOff ? " · <b>RẺ HƠN SÀN ĐẾN " + maxOff + "%</b>" : "") + "</span><span>Giao tận nhà · COD</span></div>" +
-      "<div class='tnhk-in'><div class='tnhk-opts' role='group' aria-label='Chọn quy cách'></div>" +
+      "<div class='tnhk-in'><div class='tnhk-fsw' hidden></div><div class='tnhk-opts' role='group' aria-label='Chọn quy cách'></div>" +
       "<div class='tnhk-pbox' aria-live='polite'><span class='tnhk-now'></span><span class='tnhk-off'></span></div>" +
       "<div class='tnhk-cmp'></div><div class='tnhk-unit'></div><div class='tnhk-name' style='color:#4b5a55;font-size:.9rem;margin-top:2px'></div>" +
       "<div class='tnhk-row'><span class='tnhk-qty'><button type='button' aria-label='Bớt'>−</button><input type='number' min='1' max='50' value='1' aria-label='Số lượng'><button type='button' aria-label='Thêm'>+</button></span>" +
@@ -202,7 +293,7 @@
       "<div class='tnhk-trust'><span>Kiểm tra hàng trước khi trả tiền</span><span>Đổi trả 90 ngày</span><span>COD hoặc chuyển khoản</span><span>Kèm nguyên liệu chưng</span></div></div>";
     var opts = box.querySelector(".tnhk-opts"), nm = box.querySelector(".tnhk-name"), qty = box.querySelector("input");
     var now = box.querySelector(".tnhk-now"), off = box.querySelector(".tnhk-off"), cmp = box.querySelector(".tnhk-cmp"),
-        unit = box.querySelector(".tnhk-unit"), perk = box.querySelector(".tnhk-perk");
+        unit = box.querySelector(".tnhk-unit"), perk = box.querySelector(".tnhk-perk"), fsw = box.querySelector(".tnhk-fsw");
     ids.forEach(function (id) {
       var b = el("button", "tnhk-opt", esc(SHORT[id] || id) + "<small>" + money(P[id][4]) + "</small>" +
         (was[id] > P[id][4] ? "<s>" + money(was[id]) + "</s><i>−" + pct(id) + "%</i>" : ""));
@@ -212,7 +303,24 @@
     });
     function n() { var v = Math.max(1, Math.min(50, parseInt(qty.value, 10) || 1)); qty.value = v; return v; }
     function paint() {
-      [].forEach.call(opts.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === cur ? "true" : "false"); });
+      var u = fsToday(), fsHere = ids.filter(function (id) { return fsMa(u, id); });
+      [].forEach.call(opts.children, function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-id") === cur ? "true" : "false");
+        var old = b.querySelector("b.fs"); if (old) old.remove();
+        if (fsMa(u, b.getAttribute("data-id"))) b.insertAdjacentHTML("beforeend", "<b class='fs'>⚡ hôm nay</b>");
+      });
+      // ưu đãi trong ngày: mã của trang này → khối đầy đủ; mã khác → 1 dòng dẫn sang
+      if (fsHere.length) fsBlock(fsw, "trang-sp", function (id) { cur = id; paint(); box.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      else {
+        var oth = fsIds(u);
+        if (oth.length) {
+          oth.sort(function (a, b) { return P[b][4] - P[a][4]; });
+          var om = fsMa(u, oth[0]);
+          fsw.hidden = false; fsw.className = "tnhk-fsl";
+          fsw.innerHTML = "⚡ Ưu đãi hôm nay ở mã khác: <a href='" + P[oth[0]][0] + "?qc=" + oth[0] + "#dat-mua'>" + esc(u.ten) + " hộp " + esc(SHORT[oth[0]]) + " giảm thêm " + money(om.gia_thuong - om.gia_uu_dai) + " →</a>";
+          fsw.querySelector("a").onclick = function () { fsGa("fs_click", u, oth[0], "trang-sp-khac"); };
+        } else { fsw.hidden = true; fsw.innerHTML = ""; }
+      }
       var pr = P[cur][4], w = was[cur], q = n();
       now.textContent = money(pr);
       off.style.display = pct(cur) ? "" : "none"; off.textContent = "−" + pct(cur) + "%";
@@ -222,7 +330,8 @@
       // freeship + quà theo mốc, tính trên tạm tính của khối này (giỏ có món khác thì ở trang giỏ hàng tính lại đủ)
       var sub = pr * q, nxt = null, got = null;
       if (!NOGIFT[cur]) for (var i = GIFTS.length - 1; i >= 0; i--) { if (sub >= GIFTS[i].from) got = GIFTS[i]; else if (!nxt) nxt = GIFTS[i]; }
-      var lines = [];
+      var lines = [], fm = fsMa(u, cur);
+      if (fm) lines.push("<span class='tnhk-ok-l'>⚡ Giá hôm nay " + money(fm.gia_uu_dai * q) + " (giảm thêm " + money((fm.gia_thuong - fm.gia_uu_dai) * q) + ") + tặng thêm " + fsHu(fm, q) + " hũ yến chưng 30%</span>");
       lines.push(sub >= FREESHIP ? "<span class='tnhk-ok-l'>🚚 Được freeship toàn quốc</span>" : "🚚 Mua thêm <b>" + money(FREESHIP - sub) + "</b> để được freeship");
       var gn = got ? Math.floor(sub / got.from) : 0;
       if (got) lines.push("<span class='tnhk-ok-l'>🎁 Đơn này được tặng" + (gn > 1 ? " " + gn + " phần quà, mỗi phần" : "") + ": " + esc(got.text) + "</span>");
@@ -235,6 +344,7 @@
     box.querySelectorAll(".tnhk-qty button")[0].onclick = function () { qty.value = Math.max(1, n() - 1); paint(); };
     box.querySelectorAll(".tnhk-qty button")[1].onclick = function () { qty.value = Math.min(50, n() + 1); paint(); };
     qty.onchange = paint;
+    FS_PAINT.push(paint);
     box.querySelector("[data-act=add]").onclick = function () { add(cur, n()); toast("Đã thêm vào giỏ: " + SHORT[cur]); };
     box.querySelector("[data-act=now]").onclick = function () { add(cur, n()); location.href = "/gio-hang/"; };
     paint();
@@ -316,9 +426,12 @@
         "<button class='tnhk-rm' data-rm='" + i + "' type='button'>Xoá</button></div>" +
         "<span class='tnhk-qty'><button type='button' data-dec='" + i + "' aria-label='Bớt'>−</button><input type='number' value='" + x.sl + "' min='1' max='50' data-q='" + i + "' aria-label='Số lượng'><button type='button' data-inc='" + i + "' aria-label='Thêm'>+</button></span></div>";
     });
-    html += "</div><div class='tnhk-sum'><div><span>Tạm tính</span><b>" + money(t.sub) + "</b></div><div><span>Phí ship</span><b>" + (t.ship ? money(t.ship) : "Miễn phí") + "</b></div>" +
+    html += "</div><div class='tnhk-sum'><div><span>Tạm tính</span><b>" + money(t.sub) + "</b></div>" +
+      (t.giam ? "<div><span>⚡ Ưu đãi hôm nay (" + ddmm(t.ngay) + " · " + t.fs + ")</span><b>−" + money(t.giam) + "</b></div>" : "") +
+      "<div><span>Phí ship</span><b>" + (t.ship ? money(t.ship) : "Miễn phí") + "</b></div>" +
       (t.ship ? "<div style='font-size:.85rem;color:#5b6b66'><span>Mua thêm " + money(FREESHIP - t.sub) + " để được freeship</span></div>" : "") +
       "<div class='tt'><span>Tổng thanh toán</span><span>" + money(t.total) + "</span></div></div>" +
+      (t.giam ? "<div class='tnhk-gift'>⚡ <b>Tặng thêm (0đ): " + t.hu + " hũ yến chưng 30%</b> theo ưu đãi hôm nay. Giá này giữ tới 23:59 hôm nay.</div>" : "") +
       (t.gift ? "<div class='tnhk-gift'>🎁 <b>Quà tặng kèm (0đ)" + (t.gift.n > 1 ? " — " + t.gift.n + " phần, mỗi phần" : "") + ":</b> " + esc(t.gift.text) + "</div>" :
         "<div class='tnhk-gift'>🎁 Đơn từ 1.250.000đ tặng combo 3 quà (đông trùng · kỷ tử · thố chưng sứ); từ 2.400.000đ tặng combo 3 quà + 6 hũ yến chưng sẵn 70ml; giá trị đơn càng cao, quà nhân theo (mỗi 2.400.000đ một phần). Áp dụng khi mua yến tinh chế, yến thô, yến vụn, set quà biếu (không áp dụng cho yến chưng sẵn).</div>") +
       "<form class='tnhk-form' novalidate><h2 style='margin:18px 0 0;font-size:1.2rem;color:#0E3B33'>Thông tin nhận hàng</h2>" +
@@ -343,7 +456,7 @@
 
     var form = root.querySelector("form"), err = root.querySelector(".tnhk-err"), btn = form.querySelector("[type=submit]");
     var gaItems = c.map(function (x) { var it = item(x.id); it.quantity = x.sl; return it; });
-    ga("begin_checkout", { currency: "VND", value: t.total, items: gaItems });
+    ga("begin_checkout", t.fs ? { currency: "VND", value: t.total, items: gaItems, coupon: t.fs, fs: 1 } : { currency: "VND", value: t.total, items: gaItems });
     if (!window.__tnhPxIC) { window.__tnhPxIC = 1; px("InitiateCheckout", c.map(function (x) { return x.id; }), t.total, count(c)); } // 1 lần/lượt mở trang (checkout() vẽ lại mỗi lần đổi số lượng)
     form.onsubmit = function (e) {
       e.preventDefault();
@@ -356,16 +469,17 @@
       err.hidden = true; btn.disabled = true; btn.textContent = "Đang gửi đơn…";
       var method = form.querySelector("input[name=method]:checked").value;
       var body = { items: c.map(function (x) { return { nhom: P[x.id][2], quy_cach: P[x.id][3], sl: x.sl }; }), name: f.name.value, phone: phone,
-        address: f.address.value, note: f.note.value, method: method, website: f.website.value, expect: t.total, page: location.pathname };
+        address: f.address.value, note: f.note.value, method: method, website: f.website.value, expect: t.total, fs: t.fs, page: location.pathname }; // fs chỉ để ghi nhận: máy chủ tự quyết ưu đãi theo giờ + món
       try { var ck = window.tnhCookies ? window.tnhCookies() : null; if (ck) { if (ck.fbp) body.fbp = ck.fbp; if (ck.fbc) body.fbc = ck.fbc; } } catch (e) {} // cookie của Pixel, để Worker nối Purchase về lượt bấm quảng cáo
       fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j.ok) throw j;
-          ga("purchase", { transaction_id: j.code, currency: "VND", value: j.total, shipping: j.ship, items: gaItems });
+          ga("purchase", j.fs ? { transaction_id: j.code, currency: "VND", value: j.total, shipping: j.ship, items: gaItems, coupon: j.fs, fs: 1 } : { transaction_id: j.code, currency: "VND", value: j.total, shipping: j.ship, items: gaItems });
           save([]);
           var ok = "<div class='tnhk-ok'><h2 style='margin:0 0 6px;color:#0E3B33'>🎉 Đặt hàng thành công</h2><p>Mã đơn: <b>" + esc(j.code) + "</b> · Tổng: <b>" + money(j.total) + "</b></p>" +
             (j.gift ? "<p>🎁 Quà tặng kèm: " + esc(j.gift) + "</p>" : "") +
+            (j.giam ? "<p>⚡ Ưu đãi " + esc(j.fs) + ": −" + money(j.giam) + " · tặng thêm " + (+j.qua_them_hu || 0) + " hũ yến chưng 30%</p>" : "") +
             "<p>Nhân viên The Nest House sẽ gọi/nhắn Zalo số <b>" + esc(phone) + "</b> để xác nhận đơn trong giờ làm việc.</p>";
           if (method === "chuyen_khoan") {
             ok += "<div class='tnhk-paywait'>";
@@ -393,11 +507,39 @@
     };
   }
 
+  var fsDayShown = null;
+  function fsRefresh() {
+    fsDayShown = vnNgay(fsNow());
+    FS_PAINT.forEach(function (f) { try { f(); } catch (e) {} });
+    document.querySelectorAll("[data-tnh-uudai]").forEach(fsSlot);
+    var co = document.querySelector("[data-tnh-checkout]");
+    // giỏ hàng: vẽ lại để tổng có/không ưu đãi, trừ khi khách đã bắt đầu điền form (không xoá chữ khách gõ)
+    if (co && co.querySelector("form") && ![].some.call(co.querySelectorAll("form input:not([type=radio]),form textarea"), function (i) { return i.value; })) checkout(co);
+  }
+  function fsLoad() {
+    fetch(FS_URL, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) return null;
+      var d = Date.parse(r.headers.get("Date") || "");
+      if (d) FS_OFF = d + (Number(r.headers.get("Age")) || 0) * 1000 - Date.now();
+      return r.json();
+    }).then(function (j) {
+      if (!j || typeof j.bat !== "boolean" || !j.lich || !j.dong) return;
+      FS = j; fsRefresh();
+      setInterval(function () {
+        if (vnNgay(fsNow()) !== fsDayShown) fsRefresh(); // qua 00:00 → ưu đãi hôm qua biến mất thật
+        else document.querySelectorAll(".tnhk-fsb .t").forEach(function (n) { n.textContent = fsLeft(); });
+      }, 30000);
+    }).catch(function () {});
+  }
+
   function init() {
     fab();
     document.querySelectorAll("[data-tnh-buy]").forEach(buyBox);
     var co = document.querySelector("[data-tnh-checkout]");
     if (co) checkout(co);
+    fsLoad();
   }
+  // Cho bộ kiểm tra Worker (worker-tests/run.mjs): cùng công thức với máy chủ — không đổi giao diện
+  window.__tnhCartCalc = { P: P, totals: totals, fsToday: fsToday, setFS: function (j, nowMs) { FS = j; FS_OFF = nowMs == null ? 0 : nowMs - Date.now(); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
