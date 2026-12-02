@@ -1,11 +1,11 @@
 {
- "ban": "2026-12-02T17:53",
- "bat": false,
- "tu_ngay": "2026-12-03",
- "den_ngay": "2026-12-23",
+ "ban": "2026-12-02T21:46",
+ "bat": true,
+ "tu_ngay": "2026-12-04",
+ "den_ngay": "2026-12-24",
  "an_han_phut": 15,
  "hu_moi_50g": 2,
- "dieu_kien": "Áp dụng cho đơn đặt trên website hoặc nhắn Zalo trong hôm nay, chốt đơn trước 12:00 ngày mai. Không áp dụng cho đơn doanh nghiệp.",
+ "dieu_kien": "Giá giữ nguyên, chỉ tặng thêm quà. Áp dụng cho đơn đặt trên website hoặc chốt qua tin nhắn trong hôm nay (hết 23:59). Không áp dụng cho đơn doanh nghiệp.",
  "dong": {
   "sd": {
    "ten": "Yến tinh chế sợi dài loại 1",
@@ -15,7 +15,6 @@
      "quy_cach": "100G + hộp túi",
      "gram": 100,
      "gia_thuong": 2750000,
-     "gia_uu_dai": 2695000,
      "qua_them_hu": 4,
      "qua_them": "4 hũ yến chưng 30%"
     },
@@ -24,7 +23,6 @@
      "quy_cach": "50G + hộp túi",
      "gram": 50,
      "gia_thuong": 1450000,
-     "gia_uu_dai": 1420000,
      "qua_them_hu": 2,
      "qua_them": "2 hũ yến chưng 30%"
     }
@@ -38,7 +36,6 @@
      "quy_cach": "100G + hộp túi",
      "gram": 100,
      "gia_thuong": 2400000,
-     "gia_uu_dai": 2350000,
      "qua_them_hu": 4,
      "qua_them": "4 hũ yến chưng 30%"
     },
@@ -47,7 +44,6 @@
      "quy_cach": "50G + hộp túi",
      "gram": 50,
      "gia_thuong": 1250000,
-     "gia_uu_dai": 1225000,
      "qua_them_hu": 2,
      "qua_them": "2 hũ yến chưng 30%"
     }
@@ -61,7 +57,6 @@
      "quy_cach": "100G + hộp túi",
      "gram": 100,
      "gia_thuong": 3400000,
-     "gia_uu_dai": 3330000,
      "qua_them_hu": 4,
      "qua_them": "4 hũ yến chưng 30%"
     },
@@ -70,7 +65,6 @@
      "quy_cach": "50G + hộp túi",
      "gram": 50,
      "gia_thuong": 1750000,
-     "gia_uu_dai": 1715000,
      "qua_them_hu": 2,
      "qua_them": "2 hũ yến chưng 30%"
     }
@@ -84,7 +78,6 @@
      "quy_cach": "100G",
      "gram": 100,
      "gia_thuong": 1900000,
-     "gia_uu_dai": 1860000,
      "qua_them_hu": 4,
      "qua_them": "4 hũ yến chưng 30%"
     },
@@ -93,7 +86,6 @@
      "quy_cach": "50G",
      "gram": 50,
      "gia_thuong": 1000000,
-     "gia_uu_dai": 980000,
      "qua_them_hu": 2,
      "qua_them": "2 hũ yến chưng 30%"
     }
@@ -107,7 +99,6 @@
      "quy_cach": "100G + hộp túi",
      "gram": 100,
      "gia_thuong": 2850000,
-     "gia_uu_dai": 2790000,
      "qua_them_hu": 4,
      "qua_them": "4 hũ yến chưng 30%"
     },
@@ -116,7 +107,6 @@
      "quy_cach": "50G + hộp túi",
      "gram": 50,
      "gia_thuong": 1450000,
-     "gia_uu_dai": 1420000,
      "qua_them_hu": 2,
      "qua_them": "2 hũ yến chưng 30%"
     }
@@ -124,26 +114,26 @@
   }
  },
  "lich": {
-  "2026-12-03": "sd",
-  "2026-12-04": "sn",
-  "2026-12-05": "rl",
-  "2026-12-06": "sd",
-  "2026-12-07": "sn",
-  "2026-12-08": "rl",
-  "2026-12-09": "sd",
-  "2026-12-10": "sn",
-  "2026-12-11": "rl",
-  "2026-12-12": "sd",
-  "2026-12-13": "sn",
-  "2026-12-14": "rl",
-  "2026-12-15": "th",
-  "2026-12-16": "cy",
-  "2026-12-17": "sd",
-  "2026-12-18": "sn",
-  "2026-12-19": "rl",
-  "2026-12-20": "th",
-  "2026-12-21": "cy",
-  "2026-12-22": "sd",
-  "2026-12-23": "sn"
+  "2026-12-04": "sd",
+  "2026-12-05": "sn",
+  "2026-12-06": "rl",
+  "2026-12-07": "sd",
+  "2026-12-08": "sn",
+  "2026-12-09": "rl",
+  "2026-12-10": "sd",
+  "2026-12-11": "sn",
+  "2026-12-12": "rl",
+  "2026-12-13": "sd",
+  "2026-12-14": "sn",
+  "2026-12-15": "rl",
+  "2026-12-16": "th",
+  "2026-12-17": "cy",
+  "2026-12-18": "sd",
+  "2026-12-19": "sn",
+  "2026-12-20": "rl",
+  "2026-12-21": "th",
+  "2026-12-22": "cy",
+  "2026-12-23": "sd",
+  "2026-12-24": "sn"
  }
 }
