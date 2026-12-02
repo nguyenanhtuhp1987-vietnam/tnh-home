@@ -61,9 +61,9 @@
   var HET = { tq: 1 };
 
   // ---------- Ưu đãi trong ngày (CEO duyệt 02/12/2026) ----------
-  // Lịch /data/uu-dai-ngay.json (máy sinh từ bang-gia-2026.md). Mỗi ngày 1 dòng yến (100G + 50G) giảm ~2% + tặng thêm 2 hũ yến chưng 30%/50G, hết 23:59 giờ VN.
+  // Lịch /data/uu-dai-ngay.json (máy sinh từ bang-gia-2026.md). Mỗi ngày 1 dòng yến (100G + 50G) GIỮ GIÁ THƯỜNG + tặng thêm 2 hũ yến chưng 30%/50G, hết 23:59 giờ VN.
+  // CEO chốt 02/12 khuya: CHỈ TẶNG QUÀ, KHÔNG GIẢM GIÁ (không giá gạch, không dòng giảm). Tệp cũ còn gia_uu_dai thì bỏ qua.
   // Giờ lấy từ header Date của chính tệp lịch (giờ máy chủ). Worker tnh-chatbot (uu-dai.js) tính y hệt và là nơi quyết cuối.
-  // Giá to trong khung mua + khai báo sản phẩm + feed GIỮ GIÁ THƯỜNG; ưu đãi ở khối riêng + dòng giảm trong giỏ. Quà mốc + freeship theo giá thường.
   var FS_URL = "/data/uu-dai-ngay.json", FS = null, FS_OFF = 0, FS_HU = 2, FS_PAINT = [];
   var THU = ["Chủ nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ Năm", "thứ Sáu", "thứ Bảy"];
   function fsNow() { return Date.now() + FS_OFF; }
@@ -76,10 +76,10 @@
     return { ngay: ngay, ma_fs: "FS" + ngay.slice(8, 10) + ngay.slice(5, 7), dong: d, ten: dong.ten || d, ma: dong.ma, chu_nhat: new Date(ngay + "T00:00:00Z").getUTCDay() === 0 };
   }
   function fsToday() { return fsDay(vnNgay(fsNow())); }
-  // mã giỏ x có ưu đãi hôm nay? → dòng giá trong lịch (khớp nhóm + quy cách như máy chủ, và giá thường phải đúng giá catalog)
+  // mã giỏ x có ưu đãi hôm nay? → dòng trong lịch (khớp nhóm + quy cách như máy chủ, và giá thường phải đúng giá catalog)
   function fsMa(u, id) {
     if (!u || !P[id]) return null;
-    for (var k in u.ma) { var m = u.ma[k]; if (m.nhom === P[id][2] && m.quy_cach === P[id][3] && m.gia_thuong === P[id][4] && m.gia_uu_dai < m.gia_thuong) return m; }
+    for (var k in u.ma) { var m = u.ma[k]; if (m.nhom === P[id][2] && m.quy_cach === P[id][3] && m.gia_thuong === P[id][4]) return m; }
     return null;
   }
   function fsHu(m, sl) { var g = m.gram || +((String(m.quy_cach).match(/(\d+)\s*g/i) || [])[1] || 0); return Math.floor(g / 50) * FS_HU * sl; }
@@ -112,7 +112,7 @@
     save(c);
     var it = item(id); it.quantity = sl;
     var u = fsToday(), fm = fsMa(u, id);
-    ga("add_to_cart", fm ? { currency: "VND", value: fm.gia_uu_dai * sl, items: [it], coupon: u.ma_fs, fs: 1 } : { currency: "VND", value: P[id][4] * sl, items: [it] });
+    ga("add_to_cart", fm ? { currency: "VND", value: P[id][4] * sl, items: [it], coupon: u.ma_fs, fs: 1 } : { currency: "VND", value: P[id][4] * sl, items: [it] });
     px("AddToCart", [id], P[id][4] * sl, sl, P[id][1]);
   }
 
@@ -121,10 +121,10 @@
     var ship = sub >= FREESHIP || !sub ? 0 : SHIP;
     var gsub = c.reduce(function (a, x) { return a + (NOGIFT[x.id] ? 0 : P[x.id][4] * x.sl); }, 0), gift = null;
     for (var i = 0; i < GIFTS.length; i++) if (gsub >= GIFTS[i].from) { gift = { text: GIFTS[i].text, n: Math.floor(gsub / GIFTS[i].from) }; break; }
-    // ưu đãi trong ngày: chỉ trừ tiền hàng; ship + quà mốc ở trên đã tính theo giá thường (khớp Worker)
-    var u = fsToday(), giam = 0, hu = 0;
-    c.forEach(function (x) { var m = fsMa(u, x.id); if (m) { giam += (m.gia_thuong - m.gia_uu_dai) * x.sl; hu += fsHu(m, x.sl); } });
-    return { sub: sub, ship: ship, total: sub - giam + ship, gift: gift, giam: giam, hu: hu, fs: giam ? u.ma_fs : null, ngay: giam ? u.ngay : null };
+    // ưu đãi trong ngày: KHÔNG trừ tiền, chỉ đếm hũ tặng thêm (khớp Worker)
+    var u = fsToday(), hu = 0;
+    c.forEach(function (x) { var m = fsMa(u, x.id); if (m) hu += fsHu(m, x.sl); });
+    return { sub: sub, ship: ship, total: sub + ship, gift: gift, hu: hu, fs: hu ? u.ma_fs : null, ngay: hu ? u.ngay : null };
   }
 
   // ---------- CSS ----------
@@ -195,13 +195,13 @@
     box.hidden = false;
     box.className = "tnhk-fsb";
     box.innerHTML = "<div class='h'>⚡ ƯU ĐÃI HÔM NAY · " + THU[new Date(u.ngay + "T00:00:00Z").getUTCDay()] + " " + ddmm(u.ngay) + "</div>" +
-      "<div>" + esc(u.ten) + "</div><div class='p'>" + ids.map(function (id) { var m = fsMa(u, id);
-        return "<b>" + money(m.gia_uu_dai) + "</b> " + esc(SHORT[id] || id) + " <small>(giá thường " + money(m.gia_thuong) + ", giảm thêm " + money(m.gia_thuong - m.gia_uu_dai) + ")</small>"; }).join("<br>") + "</div>" +
-      "<div class='q'>+ Tặng thêm 2 hũ yến chưng 30% cho mỗi 50G (hộp 100G: " + fsHu(m0, 1) + " hũ)<br>Vẫn nhận đủ quà theo mốc đơn và freeship</div>" +
+      "<div class='p'>Tặng thêm <b>" + fsHu(m0, 1) + " hũ yến chưng 30%</b> khi đặt " + esc(u.ten) + " hôm nay</div>" +
+      "<div class='q'>" + ids.map(function (id) { return esc(SHORT[id] || id) + ": tặng thêm " + fsHu(fsMa(u, id), 1) + " hũ"; }).join(" · ") +
+      " (2 hũ cho mỗi 50G)<br>Giá giữ nguyên, vẫn nhận đủ quà theo mốc đơn và freeship</div>" +
       "<div class='t'>" + fsLeft() + "</div>" +
-      "<div class='bt'>" + (mua ? "<button type='button' class='a'>Mua với giá hôm nay</button>" : "<a class='a' href='" + P[big][0] + "?qc=" + big + "#dat-mua'>Mua với giá hôm nay</a>") +
-      "<a class='z' href='https://zalo.me/0969850153' target='_blank' rel='noopener'>Nhắn Zalo giữ ưu đãi · mã " + u.ma_fs + "</a></div>" +
-      "<div class='dk'>" + (u.chu_nhat ? "Hôm nay shop nghỉ, đơn vẫn giữ giá ưu đãi, nhân viên xác nhận vào thứ Hai. " : "") + esc(FS.dieu_kien || "") + "</div>" + fsLich();
+      "<div class='bt'>" + (mua ? "<button type='button' class='a'>Đặt hôm nay nhận quà</button>" : "<a class='a' href='" + P[big][0] + "?qc=" + big + "#dat-mua'>Đặt hôm nay nhận quà</a>") +
+      "<a class='z' href='https://zalo.me/0969850153' target='_blank' rel='noopener'>Nhắn Zalo giữ quà · mã " + u.ma_fs + "</a></div>" +
+      "<div class='dk'>" + (u.chu_nhat ? "Hôm nay shop nghỉ, đơn vẫn giữ quà tặng thêm, nhân viên xác nhận vào thứ Hai. " : "") + esc(FS.dieu_kien || "") + "</div>" + fsLich();
     var a = box.querySelector(".bt .a"), z = box.querySelector(".bt .z");
     a.onclick = function () { fsGa("fs_click", u, big, viTri); if (mua) mua(big); };
     z.onclick = function () { fsGa("fs_zalo", u, big, viTri); };
@@ -216,8 +216,8 @@
     ids.sort(function (a, b) { return P[b][4] - P[a][4]; });
     var m = fsMa(u, ids[0]);
     el0.hidden = false;
-    el0.innerHTML = "<a class='tnhk-fsm' href='" + P[ids[0]][0] + "?qc=" + ids[0] + "#dat-mua'>⚡ Hôm nay: " + esc(u.ten) + " hộp " + esc(SHORT[ids[0]]) + " giảm thêm " + money(m.gia_thuong - m.gia_uu_dai) +
-      " + tặng thêm " + fsHu(m, 1) + " hũ yến chưng, hết 23:59 →</a>";
+    el0.innerHTML = "<a class='tnhk-fsm' href='" + P[ids[0]][0] + "?qc=" + ids[0] + "#dat-mua'>⚡ Hôm nay: tặng thêm " + fsHu(m, 1) + " hũ yến chưng 30% khi đặt " + esc(u.ten) + " hộp " + esc(SHORT[ids[0]]) +
+      ", hết 23:59 →</a>";
     var a = el0.querySelector("a");
     a.onclick = function () { fsGa("fs_click", u, ids[0], viTri); };
     fsSeen(a, u, ids[0], viTri);
@@ -317,7 +317,7 @@
           oth.sort(function (a, b) { return P[b][4] - P[a][4]; });
           var om = fsMa(u, oth[0]);
           fsw.hidden = false; fsw.className = "tnhk-fsl";
-          fsw.innerHTML = "⚡ Ưu đãi hôm nay ở mã khác: <a href='" + P[oth[0]][0] + "?qc=" + oth[0] + "#dat-mua'>" + esc(u.ten) + " hộp " + esc(SHORT[oth[0]]) + " giảm thêm " + money(om.gia_thuong - om.gia_uu_dai) + " →</a>";
+          fsw.innerHTML = "⚡ Ưu đãi hôm nay ở mã khác: <a href='" + P[oth[0]][0] + "?qc=" + oth[0] + "#dat-mua'>" + esc(u.ten) + " hộp " + esc(SHORT[oth[0]]) + " tặng thêm " + fsHu(om, 1) + " hũ yến chưng 30% →</a>";
           fsw.querySelector("a").onclick = function () { fsGa("fs_click", u, oth[0], "trang-sp-khac"); };
         } else { fsw.hidden = true; fsw.innerHTML = ""; }
       }
@@ -331,7 +331,7 @@
       var sub = pr * q, nxt = null, got = null;
       if (!NOGIFT[cur]) for (var i = GIFTS.length - 1; i >= 0; i--) { if (sub >= GIFTS[i].from) got = GIFTS[i]; else if (!nxt) nxt = GIFTS[i]; }
       var lines = [], fm = fsMa(u, cur);
-      if (fm) lines.push("<span class='tnhk-ok-l'>⚡ Giá hôm nay " + money(fm.gia_uu_dai * q) + " (giảm thêm " + money((fm.gia_thuong - fm.gia_uu_dai) * q) + ") + tặng thêm " + fsHu(fm, q) + " hũ yến chưng 30%</span>");
+      if (fm) lines.push("<span class='tnhk-ok-l'>⚡ Đặt hôm nay tặng thêm " + fsHu(fm, q) + " hũ yến chưng 30%</span>");
       lines.push(sub >= FREESHIP ? "<span class='tnhk-ok-l'>🚚 Được freeship toàn quốc</span>" : "🚚 Mua thêm <b>" + money(FREESHIP - sub) + "</b> để được freeship");
       var gn = got ? Math.floor(sub / got.from) : 0;
       if (got) lines.push("<span class='tnhk-ok-l'>🎁 Đơn này được tặng" + (gn > 1 ? " " + gn + " phần quà, mỗi phần" : "") + ": " + esc(got.text) + "</span>");
@@ -427,11 +427,10 @@
         "<span class='tnhk-qty'><button type='button' data-dec='" + i + "' aria-label='Bớt'>−</button><input type='number' value='" + x.sl + "' min='1' max='50' data-q='" + i + "' aria-label='Số lượng'><button type='button' data-inc='" + i + "' aria-label='Thêm'>+</button></span></div>";
     });
     html += "</div><div class='tnhk-sum'><div><span>Tạm tính</span><b>" + money(t.sub) + "</b></div>" +
-      (t.giam ? "<div><span>⚡ Ưu đãi hôm nay (" + ddmm(t.ngay) + " · " + t.fs + ")</span><b>−" + money(t.giam) + "</b></div>" : "") +
       "<div><span>Phí ship</span><b>" + (t.ship ? money(t.ship) : "Miễn phí") + "</b></div>" +
       (t.ship ? "<div style='font-size:.85rem;color:#5b6b66'><span>Mua thêm " + money(FREESHIP - t.sub) + " để được freeship</span></div>" : "") +
       "<div class='tt'><span>Tổng thanh toán</span><span>" + money(t.total) + "</span></div></div>" +
-      (t.giam ? "<div class='tnhk-gift'>⚡ <b>Tặng thêm (0đ): " + t.hu + " hũ yến chưng 30%</b> theo ưu đãi hôm nay. Giá này giữ tới 23:59 hôm nay.</div>" : "") +
+      (t.hu ? "<div class='tnhk-gift'>⚡ <b>Tặng thêm (0đ): " + t.hu + " hũ yến chưng 30%</b> theo ưu đãi hôm nay (" + ddmm(t.ngay) + " · " + t.fs + "). Quà giữ tới 23:59 hôm nay.</div>" : "") +
       (t.gift ? "<div class='tnhk-gift'>🎁 <b>Quà tặng kèm (0đ)" + (t.gift.n > 1 ? " — " + t.gift.n + " phần, mỗi phần" : "") + ":</b> " + esc(t.gift.text) + "</div>" :
         "<div class='tnhk-gift'>🎁 Đơn từ 1.250.000đ tặng combo 3 quà (đông trùng · kỷ tử · thố chưng sứ); từ 2.400.000đ tặng combo 3 quà + 6 hũ yến chưng sẵn 70ml; giá trị đơn càng cao, quà nhân theo (mỗi 2.400.000đ một phần). Áp dụng khi mua yến tinh chế, yến thô, yến vụn, set quà biếu (không áp dụng cho yến chưng sẵn).</div>") +
       "<form class='tnhk-form' novalidate><h2 style='margin:18px 0 0;font-size:1.2rem;color:#0E3B33'>Thông tin nhận hàng</h2>" +
@@ -479,7 +478,7 @@
           save([]);
           var ok = "<div class='tnhk-ok'><h2 style='margin:0 0 6px;color:#0E3B33'>🎉 Đặt hàng thành công</h2><p>Mã đơn: <b>" + esc(j.code) + "</b> · Tổng: <b>" + money(j.total) + "</b></p>" +
             (j.gift ? "<p>🎁 Quà tặng kèm: " + esc(j.gift) + "</p>" : "") +
-            (j.giam ? "<p>⚡ Ưu đãi " + esc(j.fs) + ": −" + money(j.giam) + " · tặng thêm " + (+j.qua_them_hu || 0) + " hũ yến chưng 30%</p>" : "") +
+            (j.fs && +j.qua_them_hu ? "<p>⚡ Ưu đãi " + esc(j.fs) + ": tặng thêm " + (+j.qua_them_hu) + " hũ yến chưng 30%</p>" : "") +
             "<p>Nhân viên The Nest House sẽ gọi/nhắn Zalo số <b>" + esc(phone) + "</b> để xác nhận đơn trong giờ làm việc.</p>";
           if (method === "chuyen_khoan") {
             ok += "<div class='tnhk-paywait'>";
@@ -513,7 +512,7 @@
     FS_PAINT.forEach(function (f) { try { f(); } catch (e) {} });
     document.querySelectorAll("[data-tnh-uudai]").forEach(fsSlot);
     var co = document.querySelector("[data-tnh-checkout]");
-    // giỏ hàng: vẽ lại để tổng có/không ưu đãi, trừ khi khách đã bắt đầu điền form (không xoá chữ khách gõ)
+    // giỏ hàng: vẽ lại để hiện/ẩn dòng quà thêm, trừ khi khách đã bắt đầu điền form (không xoá chữ khách gõ)
     if (co && co.querySelector("form") && ![].some.call(co.querySelectorAll("form input:not([type=radio]),form textarea"), function (i) { return i.value; })) checkout(co);
   }
   function fsLoad() {
