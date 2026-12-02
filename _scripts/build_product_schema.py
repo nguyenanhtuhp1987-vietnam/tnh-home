@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://thenesthouse.com.vn"
-VALID_UNTIL = "2026-12-31"
+VALID_UNTIL = "2027-06-30"
 FREESHIP_FROM = 1000000
 PAGES = {  # product_id → đường dẫn trang
     "soi-dai": "/yen-sao/tinh-che/soi-dai/", "soi-ngan": "/yen-sao/tinh-che/soi-ngan/", "rut-long": "/yen-sao/tinh-che/rut-long/",
