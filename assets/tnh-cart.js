@@ -39,7 +39,7 @@
     cy100: ["/yen-sao/tinh-che/chan-yen/", "Chân yến rút lông — 100G + hộp túi", G.cy, "100G + hộp túi", 2850000, "/assets/feed-cy100.jpg"],
     th50: ["/yen-sao/yen-tho/", "Yến thô nguyên tổ — 50G", G.th, "50G", 1000000, "/assets/yen-tho-nguyen-to-50-100g.jpg"],
     th100: ["/yen-sao/yen-tho/", "Yến thô nguyên tổ — 100G", G.th, "100G", 1900000, "/assets/yen-tho-nguyen-to-50-100g.jpg"],
-    hk15: ["/yen-sao/yen-chung/yen-chung-100/", "Yến chưng 100% Hoàng Kim — set 15 hũ 70ml + hộp túi", G.hk, "Set Yến Chưng Hoàng Kim (15 hũ)", 960000, "/assets/feed-hk15.jpg"],
+    hk15: ["/yen-sao/yen-chung/yen-chung-100/", "Yến chưng 100% Hoàng Kim — set 15 hũ 70ml + hộp túi", G.hk, "Set Yến Chưng Hoàng Kim (15 hũ)", 900000, "/assets/feed-hk15.jpg"],
     hk10: ["/yen-sao/yen-chung/yen-chung-100/", "Yến chưng 100% Hoàng Kim — 10 hũ 70ml (không hộp)", G.hk, "10 hũ · 100% sợi yến", 480000, "/assets/feed-hk10.jpg"],
     yc6: ["/yen-sao/yen-chung/yen-chung-30/", "Yến chưng 30% — set 6 hũ 70ml + hộp túi", G.c30, "Set 6 hũ + hộp túi", 200000, "/assets/feed-yc6.jpg"],
     yc10: ["/yen-sao/yen-chung/yen-chung-30/", "Yến chưng 30% — 10 hũ 70ml (không hộp)", G.c30, "10 hũ · 30% sợi yến", 250000, "/assets/feed-yc10.jpg"],
