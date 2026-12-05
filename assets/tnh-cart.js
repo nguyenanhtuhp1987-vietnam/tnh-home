@@ -223,6 +223,83 @@
     fsSeen(a, u, ids[0], viTri);
   }
 
+  // ---------- Thanh chữ chạy + nút nổi + nhãn quà trên ảnh (CEO duyệt 05/12/2026) ----------
+  // Mọi trang trừ giỏ hàng và vòng quay. KHÔNG ghi lịch ngày mai (CEO 05/12). Đếm ngược thật tới 23:59 theo giờ máy chủ.
+  // GA4 fs_view / fs_click với vi_tri: thanh-chay · nut-noi · nhan-anh.
+  var fsxCss = false, fsCdTimer = null;
+  function fsNoBar() { return /^\/(gio-hang|cham-soc-khach-hang)\/?$/.test(location.pathname); }
+  function fsCd() {
+    var vn = fsNow() + 7 * 3600000, s = Math.max(0, Math.floor((86400000 - vn % 86400000) / 1000)), p = function (x) { return (x < 10 ? "0" : "") + x; };
+    return p(Math.floor(s / 3600)) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60);
+  }
+  function fsExtras() {
+    [].forEach.call(document.querySelectorAll(".tnhk-tk,.tnhk-fp,.tnhk-tag"), function (n) { n.remove(); });
+    document.body.classList.remove("tnhk-fp-on");
+    var u = fsToday(), ids = fsIds(u);
+    if (!ids.length || fsNoBar()) return;
+    if (!fsxCss) {
+      var s = document.createElement("style");
+      s.textContent =
+        ".tnhk-tk{display:flex;align-items:center;height:40px;background:#0E3B33;color:#F4ECD6;text-decoration:none;font:500 14px/1 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden;position:relative;z-index:1}" +
+        ".tnhk-tk .b{flex:none;background:#C1A374;color:#072E2C;font-weight:800;height:100%;display:flex;align-items:center;padding:0 12px}" +
+        ".tnhk-tk .w{flex:1;min-width:0;overflow:hidden}.tnhk-tk .r{display:inline-flex;white-space:nowrap;animation:tnhkrun 32s linear infinite}" +
+        ".tnhk-tk .r span{padding:0 20px}.tnhk-tk .r i{font-style:normal;color:#C1A374}.tnhk-tk:hover .r{animation-play-state:paused}" +
+        ".tnhk-tk .c{flex:none;background:#072E2C;color:#E3C97A;height:100%;display:flex;align-items:center;gap:4px;padding:0 12px;font-weight:700;font-variant-numeric:tabular-nums}" +
+        "@keyframes tnhkrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}" +
+        ".tnhk-fp{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));z-index:9989;display:flex;align-items:center;background:#0E3B33;border:1.5px solid #C1A374;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:500 14px/1.25 'Be Vietnam Pro',system-ui,sans-serif}" +
+        ".tnhk-fp a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:#F4ECD6;text-decoration:none;padding:6px 6px 6px 16px}" +
+        ".tnhk-fp .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tnhk-fp .t b{color:#E3C97A;font-variant-numeric:tabular-nums}" +
+        ".tnhk-fp .go{flex:none;background:linear-gradient(135deg,#C1A374,#E3C97A);color:#072E2C;font-weight:800;border-radius:999px;padding:10px 16px}" +
+        ".tnhk-fp button{flex:none;background:none;border:0;color:#C1A374;font-size:20px;line-height:1;padding:0 12px 0 4px;cursor:pointer}" +
+        ".tnhk-tag{position:absolute;top:10px;left:10px;z-index:2;background:#C1A374;color:#072E2C;font:800 12px/1 'Be Vietnam Pro',system-ui,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}" +
+        "@media(max-width:1100px){body.tnhk-fp-on{padding-bottom:72px}body.tnhk-fp-on .tc-btn,body.tnhk-fp-on .tc-fz,body.tnhk-fp-on .tnhk-fab{transform:translateY(-66px)}}" +
+        "@media(max-width:560px){.tnhk-tk{font-size:13px;height:38px}.tnhk-tk .b,.tnhk-tk .c{padding:0 9px}.tnhk-tk .c small{display:none}.tnhk-fp{font-size:13px}.tnhk-fp .go{padding:9px 13px}}" +
+        "@media(prefers-reduced-motion:reduce){.tnhk-tk .r{animation:none}}";
+      document.head.appendChild(s); fsxCss = true;
+    }
+    ids.sort(function (a, b) { return P[b][4] - P[a][4]; });
+    var big = ids[0], m0 = fsMa(u, big), href = P[big][0] + "?qc=" + big + "#dat-mua", hu = fsHu(m0, 1);
+    var msgs = [
+      "Hôm nay đặt " + esc(u.ten) + ": tặng thêm " + ids.map(function (id) { return fsHu(fsMa(u, id), 1) + " hũ yến chưng 30% với hộp " + esc(SHORT[id]); }).join(", "),
+      "Giá giữ nguyên, vẫn đủ quà theo mốc đơn và freeship đơn từ " + money(FREESHIP),
+      "Chỉ trong hôm nay, hết 23:59"
+    ];
+    if (u.chu_nhat) msgs.push("Hôm nay shop nghỉ, đơn vẫn giữ quà, nhân viên xác nhận vào thứ Hai");
+    var run = msgs.map(function (m) { return "<span>" + m + "</span><i>◆</i>"; }).join("");
+    // 1) Thanh chữ chạy trên cùng trang
+    var tk = el("a", "tnhk-tk", "<span class='b'>⚡ Hôm nay</span><span class='w'><span class='r'>" + run + run + "</span></span>" +
+      "<span class='c'><small>Còn</small> <span class='tnhk-cd'>" + fsCd() + "</span></span>");
+    tk.href = href; tk.setAttribute("aria-label", msgs.join(". "));
+    tk.onclick = function () { fsGa("fs_click", u, big, "thanh-chay"); };
+    document.body.insertBefore(tk, document.body.firstChild);
+    fsSeen(tk, u, big, "thanh-chay");
+    // 2) Nút nổi đáy màn hình — trang sản phẩm đã có khối ưu đãi + thanh «Mua ngay» nên bỏ qua; khách bấm × thì ẩn hết hôm nay
+    var xKey = "tnhk-fp-x";
+    if (!document.querySelector("[data-tnh-buy]") && (function () { try { return sessionStorage.getItem(xKey) !== u.ngay; } catch (e) { return true; } })()) {
+      var fp = el("div", "tnhk-fp", "<a href='" + href + "'><span class='t'>⚡ <b>+" + hu + " hũ quà</b> khi đặt " + esc(String(u.ten).replace(/^Yến tinh chế /, "")) + "</span><span class='go'>Đặt ngay</span></a>" +
+        "<button type='button' aria-label='Ẩn ưu đãi'>×</button>");
+      fp.querySelector("a").onclick = function () { fsGa("fs_click", u, big, "nut-noi"); };
+      fp.querySelector("button").onclick = function () { try { sessionStorage.setItem(xKey, u.ngay); } catch (e) {} fp.remove(); document.body.classList.remove("tnhk-fp-on"); };
+      document.body.appendChild(fp); document.body.classList.add("tnhk-fp-on");
+      fsSeen(fp, u, big, "nut-noi");
+    }
+    // 3) Nhãn quà trên ảnh sản phẩm của dòng ưu đãi (thẻ sản phẩm có link tới trang dòng đó)
+    var page = P[big][0], done = [];
+    [].forEach.call(document.querySelectorAll("a[href='" + page + "'],a[href^='" + page + "?']"), function (a) {
+      if (a.closest("header,nav,footer,.tnhk-fsb,.tnhk-fp,.tnhk-tk,.tnhk-buy")) return;
+      var n = a, img = null;
+      // tìm ảnh trong thẻ sản phẩm gần nhất (tối đa 3 tầng, thẻ chỉ có đúng 1 ảnh) — không gắn lên logo/ảnh khối khác
+      for (var k = 0; k < 3 && n && !img; k++) { var im = n.querySelectorAll ? n.querySelectorAll("img") : []; if (im.length === 1) img = im[0]; else if (im.length > 1) break; else n = n.parentElement; }
+      if (!img || done.indexOf(img) > -1 || img.closest("header,nav,footer,.brand,.topbar")) return;
+      done.push(img);
+      var box = img.parentElement;
+      if (getComputedStyle(box).position === "static") box.style.position = "relative";
+      box.appendChild(el("span", "tnhk-tag", "⚡ Hôm nay +" + hu + " hũ quà/" + esc(SHORT[big])));
+      a.addEventListener("click", function () { fsGa("fs_click", u, big, "nhan-anh"); });
+    });
+    if (!fsCdTimer) fsCdTimer = setInterval(function () { var t = fsCd(); document.querySelectorAll(".tnhk-cd").forEach(function (n) { n.textContent = t; }); }, 1000);
+  }
+
   // ---------- Nút nổi ----------
   var fabEl;
   function fab() {
@@ -511,6 +588,7 @@
     fsDayShown = vnNgay(fsNow());
     FS_PAINT.forEach(function (f) { try { f(); } catch (e) {} });
     document.querySelectorAll("[data-tnh-uudai]").forEach(fsSlot);
+    try { fsExtras(); } catch (e) {}
     var co = document.querySelector("[data-tnh-checkout]");
     // giỏ hàng: vẽ lại để hiện/ẩn dòng quà thêm, trừ khi khách đã bắt đầu điền form (không xoá chữ khách gõ)
     if (co && co.querySelector("form") && ![].some.call(co.querySelectorAll("form input:not([type=radio]),form textarea"), function (i) { return i.value; })) checkout(co);
