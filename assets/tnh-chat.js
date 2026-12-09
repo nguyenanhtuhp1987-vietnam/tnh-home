@@ -28,7 +28,7 @@
   var API = "https://tnh-chatbot.telegram-duyet-worker.workers.dev/chat";
   var ZALO = "https://zalo.me/0969850153";
   var KEY = "tnh_chat_v1";
-  var HELLO = "Dạ, em là Đạt, nhân viên bán hàng của The Nest House. Mình cần em tư vấn chọn yến, báo giá hay hướng dẫn cách chưng ạ?";
+  var HELLO = "Dạ, em là Tuệ Mẫn, nhân viên bán hàng của The Nest House. Mình cần em tư vấn chọn yến, báo giá hay hướng dẫn cách chưng ạ?";
   var CHIPS = ["Bảng giá yến sào", "Chọn quà biếu bố mẹ", "Cách chưng yến", "Đặt hàng thế nào?"];
 
   var st = load();
@@ -92,7 +92,7 @@
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-label", "Tư vấn The Nest House");
   box.innerHTML =
-    '<div class="tc-hd"><div><b>The Nest House</b><small>Đạt · Tư vấn bán hàng · trả lời trong vài giây</small></div><button class="tc-x" type="button" aria-label="Đóng">×</button></div>' +
+    '<div class="tc-hd"><div><b>The Nest House</b><small>Tuệ Mẫn · Tư vấn bán hàng · trả lời trong vài giây</small></div><button class="tc-x" type="button" aria-label="Đóng">×</button></div>' +
     '<div class="tc-body"></div>' +
     '<a class="tc-zalo" href="' + ZALO + '" target="_blank" rel="noopener">💬 Nhắn Zalo nhân viên · 0969.850.153</a>' +
     '<div class="tc-ft"><textarea rows="1" maxlength="600" placeholder="Nhập câu hỏi…"></textarea><button type="button">Gửi</button></div>' +
