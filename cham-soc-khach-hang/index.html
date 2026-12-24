@@ -209,7 +209,7 @@ footer a{color:var(--gold-light)}
     <p>Quay số nhận quà tặng từ The Nest House — ai quay cũng có quà!</p>
   </div>
 
-  <section class="gifts" id="giftShowcase" aria-label="Quà tặng vòng quay"><h2>🎁 7 phần quà đang chờ anh chị</h2><div class="gift-grid" id="giftGrid"></div><p class="gift-tip">🔍 Bấm vào ảnh để xem to, chụm hai ngón để phóng</p></section>
+  <section class="gifts" id="giftShowcase" aria-label="Quà tặng vòng quay"><h2>🎁 6 phần quà đang chờ anh chị</h2><div class="gift-grid" id="giftGrid"></div><p class="gift-tip">🔍 Bấm vào ảnh để xem to, chụm hai ngón để phóng</p></section>
   <div class="lb" id="giftLb" hidden role="dialog" aria-label="Xem ảnh quà"><div class="lbbox" id="lbBox"><img id="lbImg" alt=""></div><div class="lbcap" id="lbCap"></div><div class="lbhint">Chạm vào ảnh hoặc bấm nút để phóng to · chụm hai ngón để zoom</div><div class="lbbar"><button type="button" id="lbZoom">🔍 Phóng to</button><button type="button" class="sec" id="lbClose">Đóng</button></div></div>
 
   <p class="cd-line" id="cdLine">⏳ Còn <b id="cdD">--</b> ngày — chương trình đến hết 31/01/2027</p>
@@ -379,7 +379,18 @@ footer a{color:var(--gold-light)}
   // 13/10/2026 (CEO): voucher đổi luật — 5% giá trị đơn mua kế tiếp, tối đa 100k; liên hệ shop để nhận (khách đơn 200k đòi đủ 100k).
   //   Giữ name "Voucher 100k" (Worker/Sheet/CRM nhận đúng tên này); khách thấy label + VOUCHER_NOTE; không chọn cách nhận (luôn next_order).
   // 28/11/2026 (CEO): đổi bảng quà — nay 6 ô (bỏ kỷ tử 180ml, dồn tỉ lệ sang 2 hũ yến chưng 25%), không còn ô mồi; bỏ yến vụn 3G, set trà, voucher, 4 hũ, 10 hũ. Tên quà mới khớp PRIZES của Worker tnh-khach-hang.
+  // 24/12/2026 (CEO): đổi bảng quà — bỏ hũ cúc vàng lẻ + hũ đông trùng 180ml; atiso, đậu biếc thành combo kèm cúc vàng; thêm thố chưng yến 15%, combo 6 hũ yến chưng trúng thật 0,05% (không để 0%: trang ghi «quà đang chờ», khách phải trúng được).
+  // Trang nhớ lượt quay bằng SỐ THỨ TỰ ô → khách quay dở trước khi đổi (chưa có state.bang) vẫn dùng bảng cũ để giữ đúng quà đã trúng.
+  var BANG_QUA = "2026-12-24";
   var SEGMENTS = [
+{ name: "Combo đông trùng hạ thảo + kỷ tử", lines: ["Đông trùng","+ kỷ tử"], cap: "Combo đông trùng + kỷ tử (hũ 85ml)", prob: 20, img: "/assets/wheel-combo-dt-kt.jpg", icon: "🍯" },
+{ name: "2 hũ yến chưng",             lines: ["2 hũ","yến chưng"],    cap: "2 hũ yến chưng 30%",                 prob: 24.95, img: "/assets/wheel-2hu-yen-chung.jpg", icon: "🍯" },
+{ name: "Combo atiso đỏ + cúc vàng",  lines: ["Atiso đỏ","+ cúc vàng"], cap: "Combo atiso đỏ + cúc vàng",        prob: 20, img: "/assets/wheel-combo-atiso-do-cuc-vang.jpg", icon: "🌺" },
+{ name: "Combo hoa đậu biếc + cúc vàng", lines: ["Đậu biếc","+ cúc vàng"], cap: "Combo hoa đậu biếc + cúc vàng", prob: 20, img: "/assets/wheel-combo-dau-biec-cuc-vang.jpg", icon: "🪻" },
+{ name: "Thố chưng yến",              lines: ["Thố","chưng yến"],     cap: "Thố chưng yến",                      prob: 15, img: "/assets/wheel-tho-chung-yen.jpg", icon: "🍵" },
+{ name: "Combo 6 hũ yến chưng",       lines: ["6 hũ","yến chưng"],    cap: "Combo 6 hũ yến chưng 30%",           prob: 0.05, img: "/assets/wheel-6-hu-yen-chung.jpg", icon: "🏆" }
+  ];
+  var SEGMENTS_CU = [
 { name: "Combo đông trùng hạ thảo + kỷ tử", lines: ["Đông trùng","+ kỷ tử"], cap: "Combo đông trùng + kỷ tử", prob: 20, img: "/assets/wheel-combo-dt-kt.jpg", icon: "🍯" },
 { name: "2 hũ yến chưng",           lines: ["2 hũ","yến chưng"],         cap: "2 hũ yến chưng 30%",       prob: 25, img: "/assets/wheel-2hu-yen-chung.jpg", icon: "🍯" },
 { name: "Hũ cúc vàng 180ml",        lines: ["Hũ cúc","vàng"],            cap: "Hũ cúc vàng 180ml",        prob: 10, img: "/assets/wheel-cuc-vang-180.jpg", icon: "🌼" },
@@ -387,6 +398,7 @@ footer a{color:var(--gold-light)}
 { name: "Hũ hoa đậu biếc 180ml",    lines: ["Hũ đậu","biếc"],            cap: "Hũ hoa đậu biếc 180ml",    prob: 20, img: "/assets/wheel-dau-biec-180.jpg", icon: "🪻" },
 { name: "Hũ đông trùng 180ml",      lines: ["Hũ đông","trùng"],          cap: "Hũ đông trùng 180ml",      prob: 5,  img: "/assets/wheel-dong-trung-180.jpg", icon: "🍯" }
   ];
+  (function(){ var st = loadState(); if(st.spins && st.spins.length && !st.bang) SEGMENTS = SEGMENTS_CU; })();
 
   // ---- dải quà ngay sau tiêu đề (tự lấy từ SEGMENTS để luôn khớp vòng quay) ----
   (function(){
@@ -553,7 +565,7 @@ function tickCountdown(){
       ctx.moveTo(R,R);
       ctx.arc(R,R,R-6,start,end);
       ctx.closePath();
-      ctx.fillStyle = colors[i%2];
+      ctx.fillStyle = (SEGMENTS.length%2 && i === SEGMENTS.length-1) ? '#7A2E2A' : colors[i%2];
       ctx.fill();
       ctx.strokeStyle = '#F4ECD6';
       ctx.lineWidth = 2;
@@ -565,7 +577,7 @@ function tickCountdown(){
       ctx.translate(R,R);
       ctx.rotate(mid);
       ctx.textAlign = 'right';
-      ctx.fillStyle = (i%2===0) ? '#F4ECD6' : '#072E2C';
+      ctx.fillStyle = (i%2===0) ? '#F4ECD6' : '#072E2C'; // ô cuối đỏ đô (khi số ô lẻ) cũng dùng chữ kem
       ctx.font = '800 30px "Be Vietnam Pro", sans-serif';
       var lines = seg.lines;
       var lineH = 35;
@@ -673,6 +685,7 @@ if(state.submitted){ renderState(); return; }
     if(spinBtn.disabled) return;
     spinBtn.disabled = true;
     spin(function(idx){
+      if(!state.spins.length && SEGMENTS !== SEGMENTS_CU) state.bang = BANG_QUA;
       state.spins.push(idx);
       saveState(state);
 track('wheel_spin',{ spin_no: state.spins.length, prize: SEGMENTS[idx].name });
