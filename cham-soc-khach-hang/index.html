@@ -44,7 +44,7 @@ details ul{padding:0 16px 14px 34px;font-size:.9rem;display:grid;gap:7px}
 footer{margin-top:28px;font-size:.78rem;opacity:.8;text-align:center}
 </style></head><body>
 <div class="wrap"><div class="brand">THE NEST HOUSE</div>
-<div class="hero"><h1>Chút quà tri ân <em>thương gửi anh&nbsp;chị</em></h1><p>Dành tặng đơn hàng kế tiếp. Anh chị lưu mã quà và nhắn shop để không lỡ ưu đãi nhé.</p></div>
+<div class="hero"><h1>Chút quà tri ân <em>thương gửi anh&nbsp;chị</em></h1><p>Dành tặng mỗi đơn hàng mới từ nay đến hết 31/03/2027. Anh chị lưu mã quà và nhắn shop để không lỡ ưu đãi nhé.</p></div>
 <div class="qua">
 <div class="q"><div class="a"><img src="/assets/qua-tri-an-2-hu-yen-chung.jpg" width="640" height="488" alt="2 hũ yến chưng 30% The Nest House"></div><div class="t"><b>Tặng 2 hũ yến chưng</b><span>Đơn từ 400.000đ</span></div></div>
 <div class="vc"><b>−50.000đ</b><span>Voucher cho<strong>Đơn từ 1.000.000đ</strong></span></div>
@@ -57,23 +57,24 @@ footer{margin-top:28px;font-size:.78rem;opacity:.8;text-align:center}
 <div class="loi" id="loi" role="alert" hidden></div>
 <div class="ts" id="ts"></div>
 <button class="nut" id="lay">Lấy mã quà</button>
-<p class="nho">Đã quay số từ trước? Anh chị nhập lại số điện thoại để xem quà cũ, shop vẫn giữ nguyên.</p></div>
+<p class="nho">Mỗi lần mua hàng, anh chị vào lại trang này và nhập số điện thoại để xem mã quà.</p></div>
 <div class="hop" id="xong" tabindex="-1" hidden><h2 id="chao"></h2>
-<div class="ma">Mã quà của anh chị<b id="ma"></b></div>
-<p style="font-size:.95rem;margin-bottom:10px"><b>Trước khi đặt đơn kế tiếp</b>, anh chị gửi shop tin nhắn này để nhận ưu đãi nhé:</p>
+<div class="ma">Mã quà của anh chị<b id="ma"></b>Dùng được nhiều lần, mỗi đơn một ưu đãi</div>
+<p style="font-size:.95rem;margin-bottom:10px"><b>Trước mỗi lần đặt hàng</b>, anh chị gửi shop tin nhắn này để nhận ưu đãi nhé:</p>
 <div class="tin" id="tin"></div>
 <button class="nut v" id="chep">Sao chép tin</button>
-<a class="nut z" href="https://zalo.me/0969850153" target="_blank" rel="noopener">Nhắn Zalo 0969.850.153</a></div>
+<a class="nut z" href="https://zalo.me/0969850153" target="_blank" rel="noopener">Nhắn Zalo 0969.850.153</a>
+<p class="nho" id="kemcu" hidden></p></div>
 <div class="hop" id="cu" tabindex="-1" hidden><h2>Shop vẫn giữ quà cũ cho anh chị</h2>
 <div class="ma">Quà đã chọn khi quay số<b id="cuqua"></b><span id="cuma"></span></div>
 <p style="font-size:.95rem"><span id="cucach"></span> Cần đổi cách nhận, anh chị nhắn Zalo cho shop nhé.</p>
 <a class="nut z" href="https://zalo.me/0969850153" target="_blank" rel="noopener">Nhắn Zalo 0969.850.153</a></div>
 <div class="hop"><h2>Nhận quà thế nào?</h2><ol>
 <li>Anh chị nhập số điện thoại để lấy mã quà.</li>
-<li>Trước khi đặt hàng, anh chị nhắn Zalo cho shop mã quà và nơi muốn mua. Shop gửi lại ưu đãi phù hợp với đơn.</li>
+<li>Trước mỗi lần đặt hàng, anh chị nhắn Zalo cho shop mã quà và nơi muốn mua. Shop gửi lại ưu đãi phù hợp với đơn.</li>
 <li>Anh chị đặt hàng như bình thường. Với quà 2 hũ yến chưng, anh chị báo thêm mã đơn để shop gói chung vào thùng.</li></ol></div>
 <details><summary>Điều kiện nhận quà</summary><ul>
-<li>Mỗi đơn hàng áp dụng một ưu đãi, không cộng dồn voucher.</li>
+<li>Anh chị dùng ưu đãi được nhiều lần, không giới hạn số đơn. Mỗi đơn hàng áp dụng một ưu đãi, không cộng dồn voucher.</li>
 <li>Giá trị đơn được tính theo số tiền anh chị thanh toán.</li>
 <li>Voucher dùng được khi đặt qua website, fanpage, Zalo, cửa hàng, Shopee, Lazada và TikTok Shop.</li>
 <li>Với quà 2 hũ yến chưng, anh chị vui lòng báo mã đơn sớm. Nếu đơn đã đóng gói, shop xin gửi yến cùng đơn sau.</li>
@@ -128,8 +129,14 @@ footer{margin-top:28px;font-size:.78rem;opacity:.8;text-align:center}
     hien('xong');
   }
   // SĐT đã có trong sổ: mã tri ân đã lấy, hoặc quà quay số từ trước
-  function hienDaCo(j, ten){
+  function hienDaCo(j, ten, sdt){
     if(j.prize === QUA) return hienMa(j.code, ten);
+    // khách quay số trước đây nhận quà mới như mọi khách, dùng luôn mã VQ- (lượt cũ chưa có mã thì dùng SĐT)
+    if(Date.now() <= HET_HAN){
+      $('kemcu').textContent = 'Quà ' + j.prize + ' anh chị chọn trước đây, nếu chưa nhận thì shop vẫn giữ. Anh chị nhắn Zalo cho shop nhé.';
+      $('kemcu').hidden = false;
+      return hienMa(j.code || sdt, ten);
+    }
     $('cuqua').textContent = j.prize;
     $('cuma').textContent = j.code ? 'Mã ' + j.code : 'Anh chị nhắn Zalo kèm số điện thoại để nhận quà';
     $('cucach').textContent = j.pickup_label ? 'Cách nhận đã chọn: ' + j.pickup_label + '.' : 'Shop sẽ hỏi cách nhận khi anh chị nhắn Zalo.';
@@ -166,7 +173,7 @@ footer{margin-top:28px;font-size:.78rem;opacity:.8;text-align:center}
     $('lay').disabled = true; $('lay').textContent = 'Đang lấy mã...';
     tra(sdt).then(function(j){
       var hetHan = Date.now() > HET_HAN;
-      if(j && j.status === 'joined' && !(hetHan && j.prize === QUA)){ track('wheel_submit', { status: 'joined', prize: j.prize }); return hienDaCo(j, ten); }
+      if(j && j.status === 'joined' && !(hetHan && j.prize === QUA)){ track('wheel_submit', { status: 'joined', prize: j.prize }); return hienDaCo(j, ten, sdt); }
       if(hetHan) return baoLoi('Chương trình đã kết thúc ngày 31/03/2027. Shop cảm ơn anh chị đã quan tâm.');
       // số mới, hoặc tra không được (máy chủ kiểm lại lúc cấp mã)
       return layToken().then(function(token){
@@ -176,7 +183,7 @@ footer{margin-top:28px;font-size:.78rem;opacity:.8;text-align:center}
         if(k && k.error === 'invalid_phone'){ track('wheel_submit', { status: 'invalid_phone' }); return baoLoi(LOI_SDT); }
         // mạng chập chờn: có thể mã đã được cấp mà trang chưa nhận được → tra lại một lần
         return tra(sdt).then(function(l){
-          if(l && l.status === 'joined'){ track('wheel_submit', { status: 'joined', prize: l.prize }); return hienDaCo(l, ten); }
+          if(l && l.status === 'joined'){ track('wheel_submit', { status: 'joined', prize: l.prize }); return hienDaCo(l, ten, sdt); }
           throw new Error((k && k.error) || 'network');
         });
       });
