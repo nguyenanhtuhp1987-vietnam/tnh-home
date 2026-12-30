@@ -138,17 +138,18 @@ footer{margin-top:28px;font-size:.78rem;opacity:.8;text-align:center}
 
   // ---- Cloudflare Turnstile: chống máy tự động, chỉ hiện ô xác minh khi nghi ngờ ----
   var tsWidget = null, tsCho = null;
-  function xong(kieu, gt){ if(tsCho){ var c = tsCho; tsCho = null; c[kieu](gt); } }
+  function xong(kieu, gt){ if(tsCho){ var c = tsCho; tsCho = null; clearTimeout(c.hen); c[kieu](gt); } }
   function layToken(){
     return new Promise(function(ok, hong){
       if(!window.turnstile) return hong(new Error('turnstile-missing'));
-      tsCho = { ok: ok, hong: hong };
+      tsCho = { ok: ok, hong: hong, hen: setTimeout(function(){ xong('hong', new Error('turnstile-cho-lau')); }, 90000) };
       if(tsWidget === null){
         tsWidget = turnstile.render('#ts', {
           sitekey: TURNSTILE_SITEKEY, execution: 'execute', appearance: 'interaction-only', language: 'vi',
-          callback: function(t){ $('lay').textContent = 'Đang lấy mã...'; xong('ok', t); },
-          'before-interactive-callback': function(){ $('lay').textContent = 'Anh chị bấm ô xác minh phía trên'; },
+          callback: function(t){ if(tsCho) $('lay').textContent = 'Đang lấy mã...'; xong('ok', t); },
+          'before-interactive-callback': function(){ if(tsCho) $('lay').textContent = 'Anh chị bấm ô xác minh phía trên'; },
           'error-callback': function(){ xong('hong', new Error('turnstile-error')); return true; },
+          'unsupported-callback': function(){ xong('hong', new Error('turnstile-unsupported')); },
           'timeout-callback': function(){ xong('hong', new Error('turnstile-timeout')); }
         });
       } else turnstile.reset(tsWidget);
@@ -164,8 +165,9 @@ footer{margin-top:28px;font-size:.78rem;opacity:.8;text-align:center}
     if(!/^0[35789]\d{8}$/.test(sdt)){ baoLoi(LOI_SDT); $('sdt').focus(); return; }
     $('lay').disabled = true; $('lay').textContent = 'Đang lấy mã...';
     tra(sdt).then(function(j){
-      if(j && j.status === 'joined'){ track('wheel_submit', { status: 'joined', prize: j.prize }); return hienDaCo(j, ten); }
-      if(Date.now() > HET_HAN) return baoLoi('Chương trình đã kết thúc ngày 31/03/2027. Shop cảm ơn anh chị đã quan tâm.');
+      var hetHan = Date.now() > HET_HAN;
+      if(j && j.status === 'joined' && !(hetHan && j.prize === QUA)){ track('wheel_submit', { status: 'joined', prize: j.prize }); return hienDaCo(j, ten); }
+      if(hetHan) return baoLoi('Chương trình đã kết thúc ngày 31/03/2027. Shop cảm ơn anh chị đã quan tâm.');
       // số mới, hoặc tra không được (máy chủ kiểm lại lúc cấp mã)
       return layToken().then(function(token){
         return goi('/wheel/submit', { phone: sdt, prize: QUA, token: token, name: ten }, 20000);
